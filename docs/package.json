@@ -13,6 +13,6 @@
     "blume": "^1.7.3"
   },
   "devDependencies": {
-    "wrangler": "^4.133.0"
+    "wrangler": "^4.169.0"
   }
 }
