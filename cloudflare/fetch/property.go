@@ -68,6 +68,8 @@ type IncomingBotManagement struct {
 	JsDetection    *IncomingBotManagementJsDetection
 	StaticResource bool
 	Score          int
+	JA3Hash        string
+	JA4            string
 }
 
 func NewIncomingBotManagement(cf js.Value) *IncomingBotManagement {
@@ -80,6 +82,8 @@ func NewIncomingBotManagement(cf js.Value) *IncomingBotManagement {
 		JsDetection:    NewIncomingBotManagementJsDetection(cf.Get("jsDetection")),
 		StaticResource: cf.Get("staticResource").Bool(),
 		Score:          cf.Get("score").Int(),
+		JA3Hash:        jsutil.MaybeString(cf.Get("ja3Hash")),
+		JA4:            jsutil.MaybeString(cf.Get("ja4")),
 	}
 }
 
@@ -170,6 +174,12 @@ type IncomingProperties struct {
 	AsOrganization  string
 	PostalCode      string
 	BotManagement   *IncomingBotManagement
+
+	TLSClientCiphersSha1      string
+	TLSClientExtensionsSha1   string
+	TLSClientExtensionsSha1Le string
+	TLSClientHelloLength      string
+	TLSClientRandom           string
 }
 
 func NewIncomingProperties(ctx context.Context) (*IncomingProperties, error) {
@@ -201,5 +211,11 @@ func NewIncomingProperties(ctx context.Context) (*IncomingProperties, error) {
 		AsOrganization:           cf.Get("asOrganization").String(),
 		PostalCode:               jsutil.MaybeString(cf.Get("postalCode")),
 		BotManagement:            NewIncomingBotManagement(cf.Get("botManagement")),
+
+		TLSClientCiphersSha1:      jsutil.MaybeString(cf.Get("tlsClientCiphersSha1")),
+		TLSClientExtensionsSha1:   jsutil.MaybeString(cf.Get("tlsClientExtensionsSha1")),
+		TLSClientExtensionsSha1Le: jsutil.MaybeString(cf.Get("tlsClientExtensionsSha1Le")),
+		TLSClientHelloLength:      jsutil.MaybeString(cf.Get("tlsClientHelloLength")),
+		TLSClientRandom:           jsutil.MaybeString(cf.Get("tlsClientRandom")),
 	}, nil
 }
