@@ -210,7 +210,15 @@ func TestNewIncomingProperties(t *testing.T) {
 				"jsDetection":    map[string]any{"passed": true},
 				"staticResource": false,
 				"score":          99,
+				"ja3Hash":        "ja3",
+				"ja4":            "ja4",
 			},
+
+			"tlsClientCiphersSha1":      "ciphers-sha1",
+			"tlsClientExtensionsSha1":   "ext-sha1",
+			"tlsClientExtensionsSha1Le": "ext-sha1-le",
+			"tlsClientHelloLength":      "508",
+			"tlsClientRandom":           "random",
 		}
 		ctx := runtimecontext.New(context.Background(), js.ValueOf(map[string]any{"cf": cf}))
 		got, err := NewIncomingProperties(ctx)
@@ -244,7 +252,15 @@ func TestNewIncomingProperties(t *testing.T) {
 				JsDetection:    &IncomingBotManagementJsDetection{Passed: true},
 				StaticResource: false,
 				Score:          99,
+				JA3Hash:        "ja3",
+				JA4:            "ja4",
 			},
+
+			TLSClientCiphersSha1:      "ciphers-sha1",
+			TLSClientExtensionsSha1:   "ext-sha1",
+			TLSClientExtensionsSha1Le: "ext-sha1-le",
+			TLSClientHelloLength:      "508",
+			TLSClientRandom:           "random",
 		}
 		if !reflect.DeepEqual(got, want) {
 			t.Errorf("NewIncomingProperties() = %#v, want %#v", got, want)
@@ -275,6 +291,28 @@ func TestNewIncomingProperties(t *testing.T) {
 		}
 		if got.Longitude != "" {
 			t.Errorf("Longitude = %q, want empty string", got.Longitude)
+		}
+	})
+
+	t.Run("tls_client_hello_fields_undefined", func(t *testing.T) {
+		ctx := runtimecontext.New(context.Background(), js.ValueOf(map[string]any{"cf": map[string]any{}}))
+		got, err := NewIncomingProperties(ctx)
+		if err != nil {
+			t.Fatalf("NewIncomingProperties() error = %v", err)
+		}
+		for name, v := range map[string]string{
+			"TLSClientCiphersSha1":      got.TLSClientCiphersSha1,
+			"TLSClientExtensionsSha1":   got.TLSClientExtensionsSha1,
+			"TLSClientExtensionsSha1Le": got.TLSClientExtensionsSha1Le,
+			"TLSClientHelloLength":      got.TLSClientHelloLength,
+			"TLSClientRandom":           got.TLSClientRandom,
+		} {
+			if v != "" {
+				t.Errorf("%s = %q, want empty string", name, v)
+			}
+		}
+		if got.BotManagement != nil {
+			t.Errorf("BotManagement = %#v, want nil", got.BotManagement)
 		}
 	})
 }
