@@ -28,6 +28,7 @@ rename:
   "Widget.notify.{ note }": note
 types:
   WidgetInfo.cacheTtl: "*int"
+  WidgetInfo.animated: "*bool"
 exclude:
   - WidgetInfo.internalNote
 handwritten:
