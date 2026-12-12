@@ -1459,6 +1459,16 @@ func (p *Package) namedTypeConv(override string) (exprConv, error) {
 			ZeroExpr:   "nil",
 			OmitIfZero: func(expr string) string { return expr + " != nil" },
 		}, nil
+	case "*bool":
+		return exprConv{
+			GoType: "*bool",
+			FromJS: func(dst, src, _ string) []string {
+				return []string{"b := " + src + ".Bool()", dst + " = &b"}
+			},
+			ToJS:       func(src string) ([]string, string) { return nil, "*" + src },
+			ZeroExpr:   "nil",
+			OmitIfZero: func(expr string) string { return expr + " != nil" },
+		}, nil
 	case "map[string]any":
 		p.useImport("jsrt")
 		return exprConv{

@@ -463,7 +463,7 @@ type ImageOutputOptions struct {
 	Format     string  `js:"format"`
 	Quality    float64 `js:"quality"`
 	Background string  `js:"background"`
-	Anim       bool    `js:"anim"`
+	Anim       *bool   `js:"anim"`
 }
 
 func imageOutputOptionsFromJS(v js.Value) (ImageOutputOptions, error) {
@@ -483,7 +483,8 @@ func imageOutputOptionsFromJS(v js.Value) (ImageOutputOptions, error) {
 	}
 	{
 		if s := v.Get("anim"); !s.IsUndefined() && !s.IsNull() {
-			out.Anim = s.Bool()
+			b := s.Bool()
+			out.Anim = &b
 		}
 	}
 	return out, nil
@@ -500,8 +501,8 @@ func (o ImageOutputOptions) toJS() js.Value {
 	if o.Background != "" {
 		obj.Set("background", o.Background)
 	}
-	if o.Anim {
-		obj.Set("anim", o.Anim)
+	if o.Anim != nil {
+		obj.Set("anim", *o.Anim)
 	}
 	return obj
 }

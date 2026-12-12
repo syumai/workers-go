@@ -87,6 +87,14 @@
         },
         {
           "kind": "property",
+          "name": "animated",
+          "doc": "",
+          "type": { "k": "prim", "name": "boolean" },
+          "optional": true,
+          "readonly": false
+        },
+        {
+          "kind": "property",
           "name": "tags",
           "doc": "",
           "type": { "k": "array", "elem": { "k": "prim", "name": "string" } },
