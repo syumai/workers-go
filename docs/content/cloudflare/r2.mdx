@@ -7,11 +7,11 @@ description: Store and serve objects in a Cloudflare R2 bucket with Head, Get, P
 
 ## Declare the binding
 
-```toml
-[[r2_buckets]]
-binding = "BUCKET"
-bucket_name = "my-bucket"
-preview_bucket_name = "my-bucket-dev"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  BUCKET: bindings.r2({ name: "my-bucket" }),
+},
 ```
 
 ## Connect to a bucket

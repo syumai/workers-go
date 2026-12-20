@@ -1,6 +1,6 @@
 .PHONY: dev
 dev:
-	wrangler dev
+	pnpm exec cf dev
 
 .PHONY: build
 build:
@@ -9,8 +9,8 @@ build:
 
 .PHONY: create-queue
 create-queue:
-	wrangler queues create my-queue
+	pnpm exec cf queues create --queue-name my-queue
 
 .PHONY: deploy
 deploy:
-	wrangler deploy
+	pnpm exec cf deploy

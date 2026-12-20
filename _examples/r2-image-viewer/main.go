@@ -11,7 +11,7 @@ import (
 	"github.com/syumai/workers-go/cloudflare/r2"
 )
 
-// bucketName is R2 bucket name defined in wrangler.toml.
+// bucketName is R2 bucket name defined in cloudflare.config.ts.
 const bucketName = "BUCKET"
 
 func handleErr(w http.ResponseWriter, msg string, err error) {

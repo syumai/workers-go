@@ -13,11 +13,11 @@ D1 support is alpha quality. The driver covers preparing, executing, and queryin
 
 ## Declare the binding
 
-```toml
-[[d1_databases]]
-binding = "DB"
-database_name = "my-database"
-database_id = "<your database id>"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  DB: bindings.d1({ name: "my-database", id: "<your database id>" }),
+},
 ```
 
 ## Open the database

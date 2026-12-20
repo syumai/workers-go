@@ -41,7 +41,7 @@ func testDurableObjectRPC(w *worker) func(*testing.T) {
 	}
 }
 
-// TestDurableObject drives Durable Object bindings under wrangler dev.
+// TestDurableObject drives Durable Object bindings under cf dev.
 // The counter subtest calls fetch() on the JS Counter class. rpc calls
 // that class's add method through DurableObjectStub.RPC. The other
 // subtests host the Go Notebook class and exercise SQL storage,
@@ -51,7 +51,7 @@ func TestDurableObject(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping e2e test in short mode")
 	}
-	w := startWrangler(t, "durableobject")
+	w := startWorker(t, "durableobject")
 
 	t.Run("counter", func(t *testing.T) {
 		// Use a name unique to this test run so repeated `go test`

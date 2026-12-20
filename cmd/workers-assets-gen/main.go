@@ -269,9 +269,8 @@ func emitRuntimeAssets(runtime Runtime, spec runtimeSpec, buildDirPath string) e
 //
 //	export class Counter extends GoDurableObject { static goClassName = "Counter"; }
 //
-// wrangler.toml's [[durable_objects.bindings]] class_name (and the class
-// this worker.mjs exports for the Durable Object namespace's `new_classes`/
-// `new_sqlite_classes` migration) must match one of these names exactly.
+// In cloudflare.config.ts each binding’s exportName and matching
+// worker.exports key must name one of these classes.
 // If durableObjects is empty, worker.mjs is left untouched.
 func appendDurableObjectClasses(buildDirPath string, spec runtimeSpec, durableObjects []string) error {
 	if len(durableObjects) == 0 {
@@ -297,7 +296,7 @@ func appendDurableObjectClasses(buildDirPath string, spec runtimeSpec, durableOb
 //
 //	export class MyWorkflow extends GoWorkflowEntrypoint { static goClassName = "MyWorkflow"; }
 //
-// wrangler.toml's [[workflows]] class_name must match one of these names
+// The Workflow binding's exportName must match one of these names
 // exactly. If workflows is empty, worker.mjs is left untouched.
 func appendWorkflowClasses(buildDirPath string, spec runtimeSpec, workflows []string) error {
 	if len(workflows) == 0 {
@@ -330,7 +329,7 @@ func appendWorkflowClasses(buildDirPath string, spec runtimeSpec, workflows []st
 //
 // fetch() is always generated, even for a spec with no Methods, since
 // GoWorkerEntrypoint's fetch trigger is independent of any RPC methods.
-// wrangler.toml's [[services]] entrypoint (or a Durable Object class
+// The Service binding's exportName (or a Durable Object class
 // exposing RPC) must match one of these names exactly, as must the
 // className passed to rpc.Register/rpc.RegisterFetch on the Go side. If
 // entrypoints is empty, worker.mjs is left untouched.

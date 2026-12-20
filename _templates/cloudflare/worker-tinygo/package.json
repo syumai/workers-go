@@ -1,14 +1,16 @@
 {
-  "name": "<TBD>",
+  "name": "my-app",
   "version": "0.0.0",
   "private": true,
   "scripts": {
     "build": "go run github.com/syumai/workers-go/cmd/workers-assets-gen && tinygo build -o ./build/app.wasm -target wasm -no-debug ./...",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev"
+    "deploy": "cf deploy",
+    "dev": "cf dev",
+    "start": "cf dev"
   },
   "devDependencies": {
-    "wrangler": "^3.109.2"
-  }
+    "cf": "1.2.0",
+    "wrangler": "^4.176.0"
+  },
+  "type": "module"
 }

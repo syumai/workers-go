@@ -13,9 +13,7 @@ to the same room.
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Supported commands
@@ -34,7 +32,7 @@ see `cmd/workers-assets-gen/README.md`.
 
 1. Start the dev server.
 ```sh
-wrangler dev --local
+make dev
 ```
 
 2. Connect two or more WebSocket clients to `ws://localhost:8787/` (e.g.

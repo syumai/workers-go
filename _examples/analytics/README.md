@@ -11,7 +11,7 @@ dataset through [`exp/cloudflare/analytics`](https://github.com/syumai/workers-g
 - double `1`
 
 The handler returns that point as JSON after the call returns. Local
-`wrangler dev` accepts `writeDataPoint` and discards the point. There is no
+`cf dev` accepts `writeDataPoint` and discards the point. There is no
 local API to read it back. Querying the dataset needs the Analytics Engine
 SQL API on an account where the product is enabled.
 
@@ -22,7 +22,7 @@ need an account.
 ## Requirements
 
 * Go 1.22 or later
-* [Wrangler](https://developers.cloudflare.com/workers/wrangler/) 4
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 
 ## Run locally
 
@@ -42,6 +42,6 @@ the point that was submitted, not a row read from the dataset.
 
 ## Deploy
 
-`make deploy` deploys to the account `wrangler login` selected. That
-account must have Analytics Engine enabled. `wrangler deploy --temporary`
+`make deploy` deploys to the account `pnpm exec cf auth login` selected. That
+account must have Analytics Engine enabled. `pnpm exec cf deploy --temporary-account`
 fails with error 10089 on an account that does not.

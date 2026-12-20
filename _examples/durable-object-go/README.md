@@ -15,9 +15,7 @@ hosts that class itself.
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Supported commands
@@ -37,7 +35,7 @@ appends the class definition `worker.mjs` needs
 
 1. Start the dev server.
 ```sh
-wrangler dev
+make dev
 ```
 
 2. Hit the Worker a couple of times and watch the count go up:
@@ -49,7 +47,7 @@ Both requests are routed to the same `Counter` instance
 (`idFromName("global")` always resolves to the same Durable Object ID), so
 the second response's count is one higher than the first's — and
 `NewCounter`'s log line ("Counter: constructing new instance") only prints
-once in the `wrangler dev` output, confirming the same Go instance served
+once in the `cf dev` output, confirming the same Go instance served
 both requests rather than a fresh one per request.
 
 3. Schedule an alarm (fires 5 seconds later; watch the dev server logs for

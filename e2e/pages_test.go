@@ -14,7 +14,7 @@ func TestPages(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping e2e test in short mode")
 	}
-	w := startWranglerPages(t, "pages")
+	w := startPages(t, "pages")
 
 	t.Run("onRequest", func(t *testing.T) {
 		resp, body := w.Get(t, "/api/hello")

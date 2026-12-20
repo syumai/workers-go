@@ -13,9 +13,11 @@ This package lives under `exp/cloudflare` and its API may change.
 
 ## Declare the binding
 
-```toml
-[version_metadata]
-binding = "CF_VERSION_METADATA"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  CF_VERSION_METADATA: bindings.versionMetadata(),
+},
 ```
 
 ## Read the metadata

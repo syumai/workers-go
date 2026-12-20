@@ -20,12 +20,11 @@ In such cases, declare PassThroughOnException first and use WaitUntil for loggin
 ### Setup
 
 This example worker is triggered by [Routes](https://developers.cloudflare.com/workers/platform/triggers/routes/). To try this example, add your site to cloudflare and add some records(A and CNAME, etc.) so that you can actually access the website.
-If your domain is `sub.example.com`, edit `wrangler.toml` as following:
+If your domain is `sub.example.com`, edit `cloudflare.config.ts` as following:
 
-```toml
-routes = [
-    { pattern = "sub.example.com/*", zone_name = "example.com" }
-]
+```ts
+// Import triggers from "cf/config" and add this field to worker.
+triggers: [triggers.fetch({ pattern: "sub.example.com/*", zone: "example.com" })],
 ```
 
 The workers is executed if the URL matches `sub.example.com/*`.
@@ -34,9 +33,7 @@ The workers is executed if the URL matches `sub.example.com/*`.
 
 #### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 #### Commands

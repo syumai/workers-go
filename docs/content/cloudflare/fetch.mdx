@@ -35,12 +35,13 @@ res, err := fc.Do(req, &fetch.RequestInit{
 
 ## Service Bindings
 
-A [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) calls another worker directly. Declare it in `wrangler.toml`, resolve it with `cloudflare.GetBinding`, and pass it to `fetch.WithBinding`.
+A [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) calls another worker directly. Declare it in `cloudflare.config.ts`, resolve it with `cloudflare.GetBinding`, and pass it to `fetch.WithBinding`.
 
-```toml
-services = [
-    { binding = "hello", service = "hello" }
-]
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  hello: bindings.worker({ worker: "hello" }),
+},
 ```
 
 ```go

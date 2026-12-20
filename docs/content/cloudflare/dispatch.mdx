@@ -13,10 +13,11 @@ This package lives under `exp/cloudflare` and its API may change.
 
 ## Declare the binding
 
-```toml
-[[dispatch_namespaces]]
-binding = "DISPATCHER"
-namespace = "my-dispatch-namespace"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  DISPATCHER: bindings.dispatchNamespace({ namespace: "my-dispatch-namespace" }),
+},
 ```
 
 ## Dispatch a request

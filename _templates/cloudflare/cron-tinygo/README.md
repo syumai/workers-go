@@ -15,23 +15,26 @@
 
 ## Requirements
 
-- Node.js
+- Node.js 24 and npm
 - TinyGo 0.42.0 or later
   - TinyGo 0.41.x cannot build `net/http` for Wasm (see [tinygo-org/tinygo#5350](https://github.com/tinygo-org/tinygo/issues/5350)).
 
 ## Getting Started
 
+Choose a unique Worker name in `cloudflare.config.ts` before deploying.
+
 - Create a new worker project using this template.
 
 ```console
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/cron-tinygo
+npx degit syumai/workers-go/_templates/cloudflare/cron-tinygo my-app
 ```
 
 - Initialize a project.
 
 ```console
 cd my-app
-go mod init
+npm install
+go mod init example.com/my-app
 go mod tidy
 npm start # start running dev server
 ```
@@ -51,7 +54,7 @@ npm run deploy # deploy worker
 - To test the cron job, you can simulate the cron event by sending an HTTP request to the dev server.
 
 ```console
-curl -X POST http://localhost:8787/cron
+curl http://localhost:8787/__scheduled
 ```
 
 - You should see the scheduled time printed in the console.

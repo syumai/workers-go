@@ -7,19 +7,15 @@
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Deploy Steps
 
 1. Deploy [hello](https://github.com/syumai/workers-go/tree/main/_examples/hello) first.
-2. Define service bindings in `wrangler.toml`.
-    ```toml
-    services = [
-        { binding = "hello", service = "hello" }
-    ]
+2. Define service bindings in `cloudflare.config.ts`.
+    ```ts
+    env: { hello: bindings.worker({ worker: "hello" }) },
     ```
 3. Deploy this example.
     ```

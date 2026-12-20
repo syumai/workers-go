@@ -1,15 +1,17 @@
 ---
 title: Environment variables
-description: Read environment variables and arbitrary bindings declared in wrangler.toml from Go.
+description: Read environment variables and arbitrary bindings declared in cloudflare.config.ts from Go.
 ---
 
-Environment variables and bindings are declared in `wrangler.toml` (or `wrangler.jsonc`) and read through the `cloudflare` package.
+Environment variables and bindings are declared in `cloudflare.config.ts` and read through the `cloudflare` package.
 
 ## Declare variables
 
-```toml
-[vars]
-MY_ENV = "my env value"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  MY_ENV: bindings.text("my env value"),
+},
 ```
 
 ## Read a variable

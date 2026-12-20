@@ -1,6 +1,6 @@
 .PHONY: dev
 dev:
-	wrangler pages dev ./pages
+	pnpm exec wrangler pages dev ./pages
 
 .PHONY: build
 build:
@@ -9,4 +9,4 @@ build:
 
 .PHONY: deploy
 deploy:
-	wrangler pages deploy ./pages
+	pnpm exec wrangler pages deploy ./pages

@@ -13,10 +13,11 @@ This package lives under `exp/cloudflare` and its API may change.
 
 ## Declare the binding
 
-```toml
-[[hyperdrive]]
-binding = "HYPERDRIVE"
-id = "<your hyperdrive configuration id>"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  HYPERDRIVE: bindings.hyperdrive({ id: "<your hyperdrive configuration id>" }),
+},
 ```
 
 ## Resolve the binding

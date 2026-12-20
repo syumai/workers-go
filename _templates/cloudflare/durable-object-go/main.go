@@ -52,7 +52,7 @@ func main() {
 	// exp/cloudflare/durableobjects how to construct a Counter the first
 	// time this Worker instance receives a fetch trigger for the "Counter"
 	// Durable Object class -- see package.json's -durable-objects=Counter
-	// flag and wrangler.jsonc's durable_objects.bindings class_name, both
+	// flag and cloudflare.config.ts's exportName, both
 	// of which must name the class the same way.
 	durableobjects.Register("Counter", NewCounter)
 

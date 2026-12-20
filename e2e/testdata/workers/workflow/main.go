@@ -6,7 +6,7 @@
 // the e2e tests, not here.
 //
 // The class name passed to workflows.Register, workers-assets-gen's
-// -workflows flag, and wrangler.jsonc's class_name are all "E2EWorkflow".
+// -workflows flag, and cloudflare.config.ts's exportName are all "E2EWorkflow".
 package main
 
 import (
@@ -21,11 +21,11 @@ import (
 	"github.com/syumai/workers-go/exp/cloudflare/workflows"
 )
 
-// workflowBindingName is the Workflow binding declared in wrangler.jsonc.
+// workflowBindingName is the Workflow binding declared in cloudflare.config.ts.
 const workflowBindingName = "E2E_WORKFLOW"
 
 // workflowClassName matches workers-assets-gen's -workflows flag and
-// wrangler.jsonc's class_name.
+// cloudflare.config.ts's exportName.
 const workflowClassName = "E2EWorkflow"
 
 // workflowParams is the JSON params object passed to Workflow.Create /

@@ -1,13 +1,12 @@
 //go:build e2e
 
-// Package e2e drives Worker fixtures under wrangler dev (real workerd) to
+// Package e2e drives Worker fixtures under cf dev (real workerd) to
 // check behavior that Node-based fake-JS tests cannot: the actual shape of
 // worker.mjs/app.wasm wiring, KV's real API surface, streaming responses,
 // FixedLengthStream, exp/cloudflare/cf.FromRequest against workerd's
 // request.cf object, the Images binding, Workers AI (skipped when
-// local wrangler has no Cloudflare account, because that binding has no
-// local simulator), and Workflows. See tmp/test-plan/04-wrangler-e2e.md
-// for the design this package implements.
+// local cf has no Cloudflare account, because that binding has no
+// local simulator), and Workflows. See docs/testing.md.
 package e2e
 
 import (
@@ -51,8 +50,8 @@ var fixtures = []fixture{
 	{name: "pages"},
 	{name: "websocket"},
 	// E2EWorkflow is a Go-hosted Workflow class. -workflows appends the
-	// WorkflowEntrypoint subclass worker.mjs needs; wrangler.jsonc's
-	// class_name must match.
+	// WorkflowEntrypoint subclass worker.mjs needs; cloudflare.config.ts's
+	// exportName must match.
 	{name: "workflow", assetsGenArgs: []string{"-workflows=E2EWorkflow"}},
 	{name: "tinygo", tinygo: true},
 }
@@ -64,8 +63,8 @@ func TestMain(m *testing.M) {
 	if !flag.Parsed() {
 		flag.Parse()
 	}
-	// In `go test -short` runs, don't require node/pnpm/wrangler or build
-	// anything: leave it to each test to call t.Skip via startWrangler.
+	// In `go test -short` runs, don't require Node/pnpm/cf or build
+	// anything: leave it to each test to call t.Skip via startWorker.
 	if testing.Short() {
 		os.Exit(m.Run())
 	}
@@ -85,7 +84,7 @@ func TestMain(m *testing.M) {
 	}
 	e2eDir := filepath.Join(repoRoot, "e2e")
 
-	if err := ensureWranglerInstalled(e2eDir); err != nil {
+	if err := ensureCLIsInstalled(e2eDir); err != nil {
 		fmt.Fprintf(os.Stderr, "e2e: %v\n", err)
 		os.Exit(1)
 	}
@@ -120,11 +119,13 @@ func repoRootDir() (string, error) {
 	return filepath.Dir(gomod), nil
 }
 
-// ensureWranglerInstalled runs `pnpm install --frozen-lockfile` in e2eDir
-// unless node_modules/.bin/wrangler already exists.
-func ensureWranglerInstalled(e2eDir string) error {
-	wranglerBin := filepath.Join(e2eDir, "node_modules", ".bin", "wrangler")
-	if _, err := os.Stat(wranglerBin); err == nil {
+// ensureCLIsInstalled runs `pnpm install --frozen-lockfile` in e2eDir
+// unless both CLI binaries are installed.
+func ensureCLIsInstalled(e2eDir string) error {
+	binDir := filepath.Join(e2eDir, "node_modules", ".bin")
+	_, cfErr := os.Stat(filepath.Join(binDir, "cf"))
+	_, wranglerErr := os.Stat(filepath.Join(binDir, "wrangler"))
+	if cfErr == nil && wranglerErr == nil {
 		return nil
 	}
 	cmd := exec.Command("pnpm", "install", "--frozen-lockfile")
@@ -137,7 +138,7 @@ func ensureWranglerInstalled(e2eDir string) error {
 	return nil
 }
 
-// buildFixture generates the wrangler assets (workers-assets-gen) and
+// buildFixture generates the Worker assets (workers-assets-gen) and
 // compiles the fixture's app.wasm into
 // e2e/testdata/workers/<name>/build/.
 func buildFixture(repoRoot, e2eDir string, f fixture) error {
@@ -161,7 +162,7 @@ func buildFixture(repoRoot, e2eDir string, f fixture) error {
 	return nil
 }
 
-// buildFixtureTinygo generates the wrangler assets in tinygo mode and
+// buildFixtureTinygo generates the Worker assets in tinygo mode and
 // compiles the fixture's app.wasm with the tinygo toolchain instead of the
 // standard go toolchain. Unlike buildFixture, this is never called from
 // TestMain: it's invoked lazily by the tinygo fixture's own test, gated by

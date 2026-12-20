@@ -7,9 +7,9 @@ description: Run Go tasks on a schedule with Cloudflare Cron Triggers.
 
 ## Declare the trigger
 
-```toml
-[triggers]
-crons = ["* * * * *"]
+```ts
+// Inside worker in cloudflare.config.ts. Import triggers from "cf/config".
+triggers: [triggers.scheduled({ schedule: "* * * * *" })],
 ```
 
 ## Schedule a task

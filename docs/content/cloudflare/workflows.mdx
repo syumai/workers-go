@@ -78,15 +78,21 @@ This appends one subclass per name to the generated `worker.mjs`:
 export class MyWorkflow extends GoWorkflowEntrypoint { static goClassName = "MyWorkflow"; }
 ```
 
-The name passed here, the `class_name` in `wrangler.toml`'s `[[workflows]]` (below), and the `className` given to `workflows.Register` must all match exactly. Hosting a Workflow and calling into one (below) are independent — a Worker can do either, both, or neither.
+The name passed here, the binding’s `exportName` in `cloudflare.config.ts`, and the `className` given to `workflows.Register` must all match exactly. Hosting a Workflow and calling into one (below) are independent — a Worker can do either, both, or neither.
 
 ## Declare the binding
 
-```toml
-[[workflows]]
-name = "my-workflow"
-binding = "MY_WORKFLOW"
-class_name = "MyWorkflow"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings, exports from "cf/config".
+name: "workflow-go",
+env: {
+  MY_WORKFLOW: bindings.workflow({
+    worker: "workflow-go",
+    name: "my-workflow",
+    exportName: "MyWorkflow",
+  }),
+},
+exports: { MyWorkflow: exports.workflow({ name: "my-workflow" }) },
 ```
 
 ## Create and get instances

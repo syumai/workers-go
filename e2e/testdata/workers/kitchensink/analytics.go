@@ -10,11 +10,11 @@ import (
 )
 
 // analyticsBinding is the analytics_engine_datasets binding name declared
-// in wrangler.jsonc.
+// in cloudflare.config.ts.
 const analyticsBinding = "ANALYTICS"
 
 // analyticsResponse is the JSON shape of GET /analytics. ok is true only
-// after WriteDataPoint returns. Local wrangler dev accepts the call and
+// after WriteDataPoint returns. Local cf dev accepts the call and
 // drops the point, so this handler cannot return the stored row.
 type analyticsResponse struct {
 	OK bool `json:"ok"`
@@ -22,7 +22,7 @@ type analyticsResponse struct {
 
 // handleAnalytics writes one data point with an index, two blobs, and two
 // doubles. A resolve or write error is returned as 500 with the error text
-// so the e2e test can see what wrangler dev produced.
+// so the e2e test can see what cf dev produced.
 func handleAnalytics(w http.ResponseWriter, r *http.Request) {
 	dataset, err := analytics.NewAnalyticsEngineDataset(analyticsBinding)
 	if err != nil {

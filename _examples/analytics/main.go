@@ -2,7 +2,7 @@
 // (exp/cloudflare/analytics).
 //
 // GET / calls WriteDataPoint with a fixed index, the request method and
-// path as blobs, and the double 1. Local wrangler dev accepts the call and
+// path as blobs, and the double 1. Local cf dev accepts the call and
 // discards the point, so the JSON body is the point that was submitted,
 // not a row read back from the dataset.
 package main

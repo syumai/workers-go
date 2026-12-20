@@ -14,7 +14,7 @@ To create a project manually, follow the steps below.
 
 ## Requirements
 
-- Node.js (and npm)
+- Node.js 24 and npm
 - Go 1.24.0 or later
 
 ## Create a project
@@ -24,19 +24,20 @@ To create a project manually, follow the steps below.
     Scaffold a project from the `worker-go` template.
 
     ```bash
-    npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/worker-go
+    npx degit syumai/workers-go/_templates/cloudflare/worker-go my-app
     ```
 
     For a smaller Wasm binary, use the TinyGo template instead. It requires TinyGo 0.42.0 or later — TinyGo 0.41.x cannot build `net/http` for Wasm.
 
     ```bash
-    npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/worker-tinygo
+    npx degit syumai/workers-go/_templates/cloudflare/worker-tinygo my-app
     ```
   </Step>
   <Step title="Initialize Go modules">
     ```bash
     cd my-app
-    go mod init
+    npm install
+    go mod init example.com/my-app
     go mod tidy
     ```
   </Step>
@@ -76,6 +77,8 @@ func main() {
 ```
 
 ## Deploy
+
+Choose a unique Worker name in `cloudflare.config.ts` before deploying.
 
 ```bash
 npm run deploy

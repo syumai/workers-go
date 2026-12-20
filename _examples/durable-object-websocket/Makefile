@@ -1,6 +1,6 @@
 .PHONY: dev
 dev:
-	wrangler dev
+	pnpm exec cf dev
 
 .PHONY: build
 build:
@@ -9,4 +9,4 @@ build:
 
 .PHONY: deploy
 deploy:
-	wrangler deploy
+	pnpm exec cf deploy

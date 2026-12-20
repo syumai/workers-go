@@ -83,7 +83,7 @@ func main() {
 	// time this Worker instance receives a trigger (fetch/alarm/webSocket*)
 	// for the "Counter" Durable Object class -- see
 	// cmd/workers-assets-gen's -durable-objects=Counter flag (Makefile)
-	// and wrangler.toml's [[durable_objects.bindings]] class_name, both of
+	// and cloudflare.config.ts's exportName, both of
 	// which must name the class the same way.
 	durableobjects.Register("Counter", NewCounter)
 

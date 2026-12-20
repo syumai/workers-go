@@ -10,7 +10,7 @@
 
 ## Requirements
 
-- Node.js
+- Node.js 24 and pnpm
 - Go 1.24.0 or later
 
 ## Development
@@ -18,7 +18,8 @@
 ### Commands
 
 ```
-make dev    # run dev server
-make build  # build Go Wasm binary
-make deploy # deploy static assets
+pnpm -C .. install
+pnpm run dev    # run dev server
+pnpm run build  # build Go Wasm binary
+pnpm run deploy # deploy static assets
 ```

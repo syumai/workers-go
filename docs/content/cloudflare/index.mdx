@@ -57,12 +57,25 @@ When built for a non-JS target, `workers.Serve()` starts a normal HTTP server on
 
 ## Bindings
 
-Workers features — KV namespaces, R2 buckets, D1 databases, Queues, Durable Objects, Service Bindings — are attached to your worker as **bindings** in `wrangler.toml` or `wrangler.jsonc`. Each feature page in this section shows the binding declaration it needs.
+Workers features — KV namespaces, R2 buckets, D1 databases, Queues, Durable Objects, Service Bindings — are attached to your worker as **bindings** in `cloudflare.config.ts`. Each feature page shows the fields to add to `worker`. Import the helpers it uses from `cf/config`.
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: {
+    name: "my-app",
+    compatibilityDate: "2026-09-23",
+    entrypoint: "./build/worker.mjs",
+    env: { COUNTER: bindings.kv({ id: "<your namespace id>" }) },
+  },
+});
+```
 
 In Go, you resolve a binding by the name you configured:
 
 ```go
-counterKV, err := kv.NewNamespace("COUNTER") // binding name in wrangler.toml
+counterKV, err := kv.NewNamespace("COUNTER") // binding name in cloudflare.config.ts
 ```
 
 Bindings are read from the runtime context of the current request, so resolve them inside a handler rather than at package init time.

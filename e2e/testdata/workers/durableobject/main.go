@@ -21,7 +21,7 @@ import (
 )
 
 // counterBindingName is the Durable Object namespace binding name declared
-// in wrangler.jsonc for the JS Counter class.
+// in cloudflare.config.ts for the JS Counter class.
 const counterBindingName = "COUNTER"
 
 // notebookBindingName is the binding for the Go-hosted Notebook class.

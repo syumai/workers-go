@@ -13,14 +13,14 @@ through [`exp/cloudflare/images`](https://github.com/syumai/workers-go/tree/main
 No image is fetched from the network. The handler returns JSON metadata, not
 the PNG body.
 
-Local `wrangler dev` runs the Images binding inside workerd, so `make dev`
+Local `cf dev` runs the Images binding inside workerd, so `make dev`
 does not need a Cloudflare account. A temporary account also accepts the
-`[images]` binding; `Info` on a small PNG has been checked there.
+`bindings.images` binding; `Info` on a small PNG has been checked there.
 
 ## Requirements
 
 * Go 1.22 or later
-* [Wrangler](https://developers.cloudflare.com/workers/wrangler/) 4
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 
 ## Run locally
 
@@ -55,5 +55,5 @@ make deploy-temporary
 curl -sS https://<printed-host>/
 ```
 
-`make deploy` deploys to the account `wrangler login` selected, instead of a
+`make deploy` deploys to the account `pnpm exec cf auth login` selected, instead of a
 temporary one.

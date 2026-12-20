@@ -2,4 +2,5 @@ dist
 build
 node_modules
 .wrangler
+.cloudflare/
 .dev.vars

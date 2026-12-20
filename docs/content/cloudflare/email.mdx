@@ -13,7 +13,7 @@ The `exp/cloudflare/email` package lives under `exp/cloudflare` and is experimen
 
 ## Handle inbound email
 
-`email.Handle` registers a `func(*email.ForwardableEmailMessage) error` as the worker's `email(message, env, ctx)` handler and blocks. There is no wrangler.toml key for the inbound trigger — create an Email Routing route with a "Send to a Worker" action pointing at this worker (Email > Email Routing in the dashboard).
+`email.Handle` registers a `func(*email.ForwardableEmailMessage) error` as the worker's `email(message, env, ctx)` handler and blocks. For inbound mail, create an Email Routing route with a "Send to a Worker" action pointing at this worker (Email > Email Routing in the dashboard).
 
 ```go
 func main() {
@@ -37,12 +37,13 @@ func main() {
 
 ## Reply or send outbound mail
 
-Declare a `send_email` binding:
+Declare a `bindings.sendEmail` binding:
 
-```toml
-[[send_email]]
-name = "SEND_EMAIL"
-# destination_address = "you@example.com"   # optional: restrict to one verified address
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  SEND_EMAIL: bindings.sendEmail({}),
+},
 ```
 
 Build an `*email.EmailMessage` with `email.NewEmailMessage(from, to, raw)` (raw MIME streamed from an `io.Reader`) or `email.NewEmailMessageString(from, to, raw)`, then pass its `JSValue()` to `Reply` or `Send`:

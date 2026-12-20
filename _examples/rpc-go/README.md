@@ -8,8 +8,8 @@ An example of hosting a Go type's methods as a
 `main.go` registers two RPC methods (`add`, `greet`) and a `fetch()` handler
 for the `MyService` entrypoint via `rpc.Register`/`rpc.RegisterFetch`. The
 Worker's regular `fetch` handler (`handleIndex`) then calls into that same
-entrypoint through the `SELF` Service binding (`wrangler.toml`'s
-`[[services]]`, pointing back at this Worker's own `MyService` entrypoint)
+entrypoint through the `SELF` Service binding (`cloudflare.config.ts`'s
+`bindings.worker`, pointing back at this Worker's own `MyService` entrypoint)
 using `rpc.NewStub("SELF")` — the same way any other Worker would call into
 a Service binding pointing at a WorkerEntrypoint this Worker hosts.
 
@@ -17,9 +17,7 @@ a Service binding pointing at a WorkerEntrypoint this Worker hosts.
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Supported commands
@@ -39,7 +37,7 @@ make deploy  # deploy worker
 
 1. Start the dev server.
 ```sh
-wrangler dev
+make dev
 ```
 
 2. Request `/`:

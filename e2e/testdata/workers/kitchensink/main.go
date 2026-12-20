@@ -23,19 +23,19 @@ import (
 	"github.com/syumai/workers-go/cloudflare/queues"
 )
 
-// kvBindingName is the KV namespace binding name declared in wrangler.jsonc.
+// kvBindingName is the KV namespace binding name declared in cloudflare.config.ts.
 const kvBindingName = "KV"
 
-// r2BindingName is the R2 bucket binding name declared in wrangler.jsonc.
+// r2BindingName is the R2 bucket binding name declared in cloudflare.config.ts.
 const r2BindingName = "R2"
 
 // d1BindingName is both the D1 database binding name declared in
-// wrangler.jsonc and the name database/sql.Open is called with (the "d1"
+// cloudflare.config.ts and the name database/sql.Open is called with (the "d1"
 // driver resolves it against the runtime env, not a DSN).
 const d1BindingName = "DB"
 
 // queueBindingName is the Queues producer binding name declared in
-// wrangler.jsonc.
+// cloudflare.config.ts.
 const queueBindingName = "QUEUE"
 
 func main() {
