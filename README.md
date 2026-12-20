@@ -81,5 +81,6 @@ You will see **"Hello!"** as the response.
   * [Generated bindings (`exp/cloudflare`)](https://workers-go.syumai.dev/cloudflare/generated-bindings) — bindings auto-generated from `@cloudflare/workers-types`
   * [Deno / Deno Deploy](https://workers-go.syumai.dev/deno) — run the same `http.Handler` via `Deno.serve`
   * [FAQ](https://workers-go.syumai.dev/faq)
+* [Native gRPC on a TCP Worker](_examples/grpc) — unary and bidirectional streaming with Connect-Go and `grpcurl`
 * [`_examples`](_examples) — a runnable project for almost every feature
 * [`exp/cloudflare`](exp/cloudflare/README.md) — experimental generated bindings and how they are produced

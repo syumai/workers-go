@@ -1,0 +1,12 @@
+{
+  "name": "workers-go-grpc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev"
+  },
+  "devDependencies": {
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

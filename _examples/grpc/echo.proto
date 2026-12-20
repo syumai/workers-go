@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package example.v1;
+
+import "google/protobuf/wrappers.proto";
+
+service EchoService {
+  rpc Echo(google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  rpc Chat(stream google.protobuf.StringValue) returns (stream google.protobuf.StringValue);
+}

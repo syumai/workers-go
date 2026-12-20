@@ -5,6 +5,7 @@ import (
 	"io"
 	"net"
 	"os"
+	"sync"
 	"syscall/js"
 	"time"
 
@@ -37,6 +38,9 @@ type Socket struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 
+	localAddr, remoteAddr net.Addr
+	closeOnce             sync.Once
+
 	reader    io.Reader
 	writerVal js.Value
 
@@ -51,11 +55,20 @@ type Socket struct {
 
 var _ net.Conn = (*Socket)(nil)
 
+// A zero net.Conn deadline disables the timeout. context.WithDeadline would
+// interpret it as a deadline in the distant past.
+func (t *Socket) ioContext(deadline time.Time) (context.Context, context.CancelFunc) {
+	if deadline.IsZero() {
+		return context.WithCancel(t.ctx)
+	}
+	return context.WithDeadline(t.ctx, deadline)
+}
+
 // Read reads data from the connection.
 // Read can be made to time out and return an error after a fixed
 // time limit; see SetDeadline and SetReadDeadline.
 func (t *Socket) Read(b []byte) (n int, err error) {
-	ctx, cancel := context.WithDeadline(t.ctx, t.readDeadline)
+	ctx, cancel := t.ioContext(t.readDeadline)
 	defer cancel()
 	done := make(chan struct{})
 	go func() {
@@ -74,7 +87,7 @@ func (t *Socket) Read(b []byte) (n int, err error) {
 // Write can be made to time out and return an error after a fixed
 // time limit; see SetDeadline and SetWriteDeadline.
 func (t *Socket) Write(b []byte) (n int, err error) {
-	ctx, cancel := context.WithDeadline(t.ctx, t.writeDeadline)
+	ctx, cancel := t.ioContext(t.writeDeadline)
 	defer cancel()
 	done := make(chan struct{})
 	go func() {
@@ -104,8 +117,10 @@ func (t *Socket) StartTLS() *Socket {
 // Close closes the connection.
 // Any blocked Read or Write operations will be unblocked and return errors.
 func (t *Socket) Close() error {
-	defer t.cancel()
-	t.close()
+	t.closeOnce.Do(func() {
+		defer t.cancel()
+		t.close()
+	})
 	return nil
 }
 
@@ -123,12 +138,12 @@ func (t *Socket) CloseWrite() error {
 
 // LocalAddr returns the local network address, if known.
 func (t *Socket) LocalAddr() net.Addr {
-	return nil
+	return t.localAddr
 }
 
 // RemoteAddr returns the remote network address, if known.
 func (t *Socket) RemoteAddr() net.Addr {
-	return nil
+	return t.remoteAddr
 }
 
 // SetDeadline sets the read and write deadlines associated
