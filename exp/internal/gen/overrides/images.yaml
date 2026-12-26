@@ -51,5 +51,10 @@ types:
   # primitive kinds, not literals of the same kind, so none of the
   # literal-mixing rules apply either.
   ImageDrawOptions.repeat: "js.Value"
+  # anim determines whether the image is allowed to be animated, or
+  # if it is converted to be a still image as necessary
+  # The value is a tri-state - leaving anim as null uses the cloudflare default value (true)
+  # otherwise the caller can explicitly set the value as true or false
+  ImageOutputOptions.anim: "*bool"
 exclude:
   - ImagesBinding.hosted

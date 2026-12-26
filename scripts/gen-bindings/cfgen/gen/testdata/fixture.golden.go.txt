@@ -122,6 +122,7 @@ type WidgetInfo struct {
 	// the widget's display name
 	Name     string       `js:"widget_name"`
 	CacheTTL *int         `js:"cacheTtl"`
+	Animated *bool        `js:"animated"`
 	Tags     []string     `js:"tags"`
 	Status   WidgetStatus `js:"status"`
 	// raw escape hatch, not translated
@@ -137,6 +138,12 @@ func widgetInfoFromJS(v js.Value) (WidgetInfo, error) {
 		if s := v.Get("cacheTtl"); !s.IsUndefined() && !s.IsNull() {
 			n := s.Int()
 			out.CacheTTL = &n
+		}
+	}
+	{
+		if s := v.Get("animated"); !s.IsUndefined() && !s.IsNull() {
+			b := s.Bool()
+			out.Animated = &b
 		}
 	}
 	{
@@ -159,6 +166,9 @@ func (o WidgetInfo) toJS() js.Value {
 	obj.Set("widget_name", o.Name)
 	if o.CacheTTL != nil {
 		obj.Set("cacheTtl", *o.CacheTTL)
+	}
+	if o.Animated != nil {
+		obj.Set("animated", *o.Animated)
 	}
 	if len(o.Tags) > 0 {
 		arr := js.Global().Get("Array").New(len(o.Tags))
