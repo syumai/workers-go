@@ -8,6 +8,8 @@
 // R2Bucket.get and .put are each overloaded on whether "options" carries an
 // extra onlyIf-as-Headers field cfgen can't express generically; only the
 // plain (R2GetOptions/R2PutOptions) overload is generated, as Get/Put.
+// A missing key returns nil. When a Get precondition fails the result
+// retains its metadata but Body returns nil. Check Body before reading.
 package r2
 
 import (
@@ -383,20 +385,6 @@ func (x *R2ObjectBody) SsecKeyMD5() string {
 func (x *R2ObjectBody) WriteHTTPMetadata(headers http.Header) error {
 	_, err := jsrt.Call(x.v, "writeHttpMetadata", jsrt.HeadersToJS(headers))
 	return err
-}
-
-// Body
-func (x *R2ObjectBody) Body() io.ReadCloser {
-	var ret io.ReadCloser
-	ret = jsrt.ReadCloser(x.v.Get("body"))
-	return ret
-}
-
-// BodyUsed
-func (x *R2ObjectBody) BodyUsed() bool {
-	var ret bool
-	ret = x.v.Get("bodyUsed").Bool()
-	return ret
 }
 
 // ArrayBuffer

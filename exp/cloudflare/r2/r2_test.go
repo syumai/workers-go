@@ -3,6 +3,7 @@
 package r2
 
 import (
+	"io"
 	"syscall/js"
 	"testing"
 )
@@ -132,5 +133,54 @@ func TestR2ObjectsFromJS(t *testing.T) {
 	}
 	if got2.Cursor != "" {
 		t.Errorf("Cursor = %q, want \"\" (absent from the truncated:false branch)", got2.Cursor)
+	}
+}
+
+func TestGetConditionalBody(t *testing.T) {
+	// A failed precondition still returns the object's metadata, whereas
+	// a missing object resolves to null. A zero-byte object has a stream.
+	get := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		key := args[0].String()
+		if key == "missing" {
+			return resolve(nil)
+		}
+		obj := fakeR2Object(key, 0)
+		if key == "changed" {
+			obj["etag"] = "etag-2"
+		}
+		if key == "empty" {
+			obj["body"] = js.Global().Get("Response").New("").Get("body")
+			obj["bodyUsed"] = false
+		}
+		return resolve(obj)
+	})
+	defer get.Release()
+	bucket := R2BucketFromJS(js.ValueOf(map[string]any{"get": get}))
+	opts := R2GetOptions{OnlyIf: &R2Conditional{EtagMatches: "etag-1"}}
+	missing, err := bucket.Get("missing", opts)
+	if err != nil || missing != nil {
+		t.Fatalf("missing = %v, %v", missing, err)
+	}
+	metadata, err := bucket.Get("changed", opts)
+	if err != nil || metadata == nil || metadata.Key() != "changed" {
+		t.Fatalf("metadata = %v, %v", metadata, err)
+	}
+	if metadata.Body() != nil {
+		t.Fatal("failed precondition returned a stream")
+	}
+	if metadata.BodyUsed() {
+		t.Fatal("missing body reported as consumed")
+	}
+	empty, err := bucket.Get("empty", opts)
+	if err != nil || empty == nil {
+		t.Fatalf("empty = %v, %v", empty, err)
+	}
+	body := empty.Body()
+	if body == nil || empty.BodyUsed() {
+		t.Fatal("expected unread stream")
+	}
+	defer body.Close()
+	if data, err := io.ReadAll(body); err != nil || len(data) != 0 {
+		t.Fatalf("read = %q, %v", data, err)
 	}
 }
