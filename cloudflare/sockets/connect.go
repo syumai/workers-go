@@ -27,8 +27,6 @@ type SocketOptions struct {
 	AllowHalfOpen   bool            `json:"allowHalfOpen"`
 }
 
-const defaultDeadline = 999999 * time.Hour
-
 // toJS converts o to the JS options object passed as the second argument of
 // connect(). A nil *SocketOptions converts to an empty object, matching the
 // previous inline behavior in Connect.
@@ -57,6 +55,5 @@ func Connect(ctx context.Context, addr string, opts *SocketOptions) (net.Conn, e
 	if err != nil {
 		return nil, err
 	}
-	deadline := time.Now().Add(defaultDeadline)
-	return newSocket(ctx, sockVal, deadline, deadline), nil
+	return newSocket(ctx, sockVal, time.Time{}, time.Time{}), nil
 }

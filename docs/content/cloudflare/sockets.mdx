@@ -1,11 +1,49 @@
 ---
 title: TCP Sockets
-description: Open outbound TCP connections from a worker with the sockets API.
+description: Accept inbound TCP connections, serve native gRPC over HTTP/2, and open outbound sockets.
 ---
 
 The `cloudflare/sockets` package wraps the Workers [Sockets API](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) and returns a standard `net.Conn`, so existing Go code that speaks TCP — databases, SMTP, Redis — can run on Workers.
 
-## Connect
+## Accept inbound TCP connections
+
+Use `sockets.Handle` to serve a [TCP Worker](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). The generated `connect()` handler starts one Wasm instance per connection. The connection closes when the Go handler returns. For a Worker that also handles HTTP requests, call `sockets.HandleNonBlock` before `workers.Serve`.
+
+```go
+sockets.Handle(func(conn net.Conn) error {
+    _, err := io.Copy(conn, conn)
+    return err
+})
+```
+
+Import `triggers` from `cf/config` and add this property to `worker` in `cloudflare.config.ts` to listen locally with `cf dev`.
+
+```ts
+triggers: [triggers.connect({ protocol: "tcp", port: 8788 })],
+```
+
+### Servers that accept a net.Listener
+
+Use `sockets.Listen()` with `http.Server.Serve` or `grpc.Server.Serve`. The first `Accept` signals readiness to Workers. If you also serve HTTP over `fetch`, register that handler with `workers.ServeNonBlock` before calling `Serve`.
+
+Each listener delivers one connection. The server can handle multiple RPCs on that connection. When the connection closes, the next `Accept` returns `net.ErrClosed`. Closing the listener leaves an already accepted connection open.
+
+### Native gRPC
+
+With Go 1.24 or later, configure the standard HTTP server for plaintext HTTP/2 and pass it a mux with Connect-Go handlers.
+
+```go
+var protocols http.Protocols
+protocols.SetUnencryptedHTTP2(true)
+server := http.Server{Handler: mux, Protocols: &protocols}
+if err := server.Serve(sockets.Listen()); err != nil && !errors.Is(err, net.ErrClosed) {
+    log.Fatal(err)
+}
+```
+
+The [gRPC example](https://github.com/syumai/workers-go/tree/main/_examples/grpc) serves native gRPC over this TCP connection and exposes only a health check over `fetch`. The example includes unary and bidirectional streaming calls, a `grpcurl` walkthrough and tests that reject Connect and gRPC-Web requests.
+
+## Open outbound TCP connections
 
 ```go
 conn, err := sockets.Connect(req.Context(), "tcpbin.com:4242", nil)

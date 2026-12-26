@@ -61,18 +61,20 @@ func AwaitPromise(promiseVal js.Value) (js.Value, error) {
 	errCh := make(chan error)
 	var then, catch js.Func
 	then = js.FuncOf(func(_ js.Value, args []js.Value) any {
-		defer then.Release()
 		result := args[0]
 		resultCh <- result
 		return js.Undefined()
 	})
 	catch = js.FuncOf(func(_ js.Value, args []js.Value) any {
-		defer catch.Release()
 		result := args[0]
 		errCh <- fmt.Errorf("failed on promise: %s", errorString(result))
 		return js.Undefined()
 	})
-	promiseVal.Call("then", then).Call("catch", catch)
+	// Only one callback runs. Release both once the promise settles so
+	// long-lived sockets don't retain a Go function for every read and write.
+	defer then.Release()
+	defer catch.Release()
+	promiseVal.Call("then", then, catch)
 	select {
 	case result := <-resultCh:
 		return result, nil

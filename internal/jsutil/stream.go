@@ -19,7 +19,7 @@ type RawJSBodyGetter interface {
 //   - ReadableStreamDefaultReader: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader
 //   - This implementation is based on: https://deno.land/std@0.139.0/streams/conversion.ts#L76
 type readableStreamToReadCloser struct {
-	buf          bytes.Buffer
+	buf          bytes.Reader
 	stream       js.Value
 	streamReader *js.Value
 }
@@ -39,43 +39,20 @@ func (sr *readableStreamToReadCloser) Read(p []byte) (n int, err error) {
 	// Keep pulling chunks until the buffer has data. Some chunks may be
 	// empty (e.g. the priming chunk enqueued by readerToReadableStream.Pull
 	// on its first call); an empty chunk must not be treated as EOF, which
-	// is what bytes.Buffer.Read would return if we fell through with an
+	// is what bytes.Reader.Read would return if we fell through with an
 	// empty buffer.
 	for sr.buf.Len() == 0 {
-		resultCh := make(chan js.Value)
-		errCh := make(chan error)
-		promise := sr.streamReader.Call("read")
-		var then, catch js.Func
-		then = js.FuncOf(func(_ js.Value, args []js.Value) any {
-			defer then.Release()
-			result := args[0]
-			if result.Get("done").Bool() {
-				errCh <- io.EOF
-				return js.Undefined()
-			}
-			resultCh <- result.Get("value")
-			return js.Undefined()
-		})
-		catch = js.FuncOf(func(_ js.Value, args []js.Value) any {
-			defer catch.Release()
-			result := args[0]
-			errCh <- fmt.Errorf("JavaScript error on read: %s", errorString(result))
-			return js.Undefined()
-		})
-		promise.Call("then", then).Call("catch", catch)
-		select {
-		case result := <-resultCh:
-			chunk := make([]byte, result.Get("byteLength").Int())
-			_ = js.CopyBytesToGo(chunk, result)
-			// The length written is always the same as the length of chunk, so it can be discarded.
-			//   - https://pkg.go.dev/bytes#Buffer.Write
-			_, err := sr.buf.Write(chunk)
-			if err != nil {
-				return 0, err
-			}
-		case err := <-errCh:
-			return 0, err
+		result, err := AwaitPromise(sr.streamReader.Call("read"))
+		if err != nil {
+			return 0, fmt.Errorf("JavaScript error on read: %w", err)
 		}
+		if result.Get("done").Bool() {
+			return 0, io.EOF
+		}
+		chunk := result.Get("value")
+		b := make([]byte, chunk.Get("byteLength").Int())
+		js.CopyBytesToGo(b, chunk)
+		sr.buf.Reset(b)
 	}
 	return sr.buf.Read(p)
 }

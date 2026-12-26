@@ -5,6 +5,7 @@ import (
 	"io"
 	"net"
 	"os"
+	"sync"
 	"syscall/js"
 	"time"
 
@@ -16,32 +17,36 @@ func newSocket(ctx context.Context, sockVal js.Value, readDeadline, writeDeadlin
 	writerVal := sockVal.Get("writable").Call("getWriter")
 	readerVal := sockVal.Get("readable")
 	readCloser := jsutil.ConvertReadableStreamToReadCloser(readerVal)
-	return &Socket{
+	s := &Socket{
 		ctx:    ctx,
 		cancel: cancel,
 
 		reader:    readCloser,
 		writerVal: writerVal,
 
-		readDeadline:  readDeadline,
-		writeDeadline: writeDeadline,
-
 		startTLS:   func() js.Value { return sockVal.Call("startTls") },
 		close:      func() { sockVal.Call("close") },
 		closeRead:  func() { readCloser.Close() },
 		closeWrite: func() { writerVal.Call("close") },
 	}
+	s.SetReadDeadline(readDeadline)
+	s.SetWriteDeadline(writeDeadline)
+	return s
 }
 
 type Socket struct {
 	ctx    context.Context
 	cancel context.CancelFunc
 
+	localAddr, remoteAddr net.Addr
+	closeOnce             sync.Once
+
 	reader    io.Reader
 	writerVal js.Value
 
-	readDeadline  time.Time
-	writeDeadline time.Time
+	readDeadline, writeDeadline deadline
+	readMu                      sync.Mutex
+	pending                     *socketRead
 
 	startTLS   func() js.Value
 	close      func()
@@ -51,46 +56,82 @@ type Socket struct {
 
 var _ net.Conn = (*Socket)(nil)
 
-// Read reads data from the connection.
-// Read can be made to time out and return an error after a fixed
-// time limit; see SetDeadline and SetReadDeadline.
-func (t *Socket) Read(b []byte) (n int, err error) {
-	ctx, cancel := context.WithDeadline(t.ctx, t.readDeadline)
-	defer cancel()
-	done := make(chan struct{})
-	go func() {
-		n, err = t.reader.Read(b)
-		close(done)
-	}()
+type socketRead struct {
+	data []byte
+	err  error
+	done chan struct{}
+}
+
+// Read preserves an outstanding stream read across a timeout. The underlying
+// JS promise cannot be cancelled without shutting down the readable stream.
+func (t *Socket) Read(b []byte) (int, error) {
+	t.readMu.Lock()
+	defer t.readMu.Unlock()
+	timeout := t.readDeadline.wait()
 	select {
-	case <-done:
-		return
-	case <-ctx.Done():
+	case <-t.ctx.Done():
+		return 0, net.ErrClosed
+	case <-timeout:
+		return 0, os.ErrDeadlineExceeded
+	default:
+	}
+	if len(b) == 0 {
+		return 0, nil
+	}
+	r := t.pending
+	if r == nil {
+		r = &socketRead{data: make([]byte, len(b)), done: make(chan struct{})}
+		t.pending = r
+		go func() {
+			n, err := t.reader.Read(r.data)
+			r.data, r.err = r.data[:n], err
+			close(r.done)
+		}()
+	}
+	select {
+	case <-r.done:
+		n := copy(b, r.data)
+		r.data = r.data[n:]
+		if len(r.data) > 0 {
+			return n, nil
+		}
+		t.pending = nil
+		return n, r.err
+	case <-t.ctx.Done():
+		return 0, net.ErrClosed
+	case <-timeout:
 		return 0, os.ErrDeadlineExceeded
 	}
 }
 
-// Write writes data to the connection.
-// Write can be made to time out and return an error after a fixed
-// time limit; see SetDeadline and SetWriteDeadline.
-func (t *Socket) Write(b []byte) (n int, err error) {
-	ctx, cancel := context.WithDeadline(t.ctx, t.writeDeadline)
-	defer cancel()
-	done := make(chan struct{})
+// Write copies b before starting asynchronous I/O so callers can reuse b
+// as soon as Write returns, including after a deadline.
+func (t *Socket) Write(b []byte) (int, error) {
+	timeout := t.writeDeadline.wait()
+	select {
+	case <-t.ctx.Done():
+		return 0, net.ErrClosed
+	case <-timeout:
+		return 0, os.ErrDeadlineExceeded
+	default:
+	}
+	arr := jsutil.NewUint8Array(len(b))
+	js.CopyBytesToJS(arr, b)
+	promise := t.writerVal.Call("write", arr)
+	done := make(chan error, 1)
 	go func() {
-		arr := jsutil.NewUint8Array(len(b))
-		js.CopyBytesToJS(arr, b)
-		_, err = jsutil.AwaitPromise(t.writerVal.Call("write", arr))
-		// TODO: handle error
-		if err == nil {
-			n = len(b)
-		}
-		close(done)
+		_, err := jsutil.AwaitPromise(promise)
+		done <- err
 	}()
 	select {
-	case <-done:
-		return
-	case <-ctx.Done():
+	case err := <-done:
+		if err != nil {
+			return 0, err
+		}
+		return len(b), nil
+	case <-t.ctx.Done():
+		return 0, net.ErrClosed
+	case <-timeout:
 		return 0, os.ErrDeadlineExceeded
 	}
 }
@@ -98,14 +139,17 @@ func (t *Socket) Write(b []byte) (n int, err error) {
 // StartTLS upgrades an insecure socket to a secure one that uses TLS, returning a new *Socket.
 
 func (t *Socket) StartTLS() *Socket {
-	return newSocket(t.ctx, t.startTLS(), t.readDeadline, t.writeDeadline)
+	return newSocket(t.ctx, t.startTLS(), t.readDeadline.value(), t.writeDeadline.value())
 }
 
 // Close closes the connection.
 // Any blocked Read or Write operations will be unblocked and return errors.
 func (t *Socket) Close() error {
-	defer t.cancel()
-	t.close()
+	t.closeOnce.Do(func() {
+		t.cancel()
+		t.SetDeadline(time.Time{})
+		t.close()
+	})
 	return nil
 }
 
@@ -123,12 +167,12 @@ func (t *Socket) CloseWrite() error {
 
 // LocalAddr returns the local network address, if known.
 func (t *Socket) LocalAddr() net.Addr {
-	return nil
+	return t.localAddr
 }
 
 // RemoteAddr returns the remote network address, if known.
 func (t *Socket) RemoteAddr() net.Addr {
-	return nil
+	return t.remoteAddr
 }
 
 // SetDeadline sets the read and write deadlines associated
@@ -162,7 +206,7 @@ func (t *Socket) SetDeadline(deadline time.Time) error {
 // and any currently-blocked Read call.
 // A zero value for t means Read will not time out.
 func (t *Socket) SetReadDeadline(deadline time.Time) error {
-	t.readDeadline = deadline
+	t.readDeadline.set(deadline)
 	return nil
 }
 
@@ -172,6 +216,6 @@ func (t *Socket) SetReadDeadline(deadline time.Time) error {
 // some of the data was successfully written.
 // A zero value for t means Write will not time out.
 func (t *Socket) SetWriteDeadline(deadline time.Time) error {
-	t.writeDeadline = deadline
+	t.writeDeadline.set(deadline)
 	return nil
 }

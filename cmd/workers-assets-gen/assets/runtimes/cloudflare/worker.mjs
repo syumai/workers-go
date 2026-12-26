@@ -11,6 +11,16 @@ async function fetch(req, env, ctx) {
   return binding.handleRequest(req);
 }
 
+async function connect(socket, env, ctx) {
+  const binding = {};
+  await run(createRuntimeContext({ env, ctx, binding }));
+  if (typeof binding.handleConnect !== "function") {
+    await socket.close();
+    throw new Error("Register a TCP handler with sockets.Listen or sockets.Handle");
+  }
+  return binding.handleConnect(socket);
+}
+
 async function scheduled(event, env, ctx) {
   const binding = {};
   await run(createRuntimeContext({ env, ctx, binding }));
@@ -47,6 +57,7 @@ async function onRequest(ctx) {
 
 export default {
   fetch,
+  connect,
   scheduled,
   queue,
   email,

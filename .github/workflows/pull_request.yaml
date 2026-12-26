@@ -85,7 +85,7 @@ jobs:
       - name: Setup Golang
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: 1.27.1
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -148,7 +148,7 @@ jobs:
       - name: Setup Golang
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: 1.27.1
 
       - name: Build examples
         shell: bash

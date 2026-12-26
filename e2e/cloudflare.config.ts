@@ -66,6 +66,15 @@ export default defineConfig(({ mode = "kitchensink" }) => {
       return { worker: { ...worker, compatibilityFlags: ["web_socket_manual_reply_to_close"] } };
     case "tinygo":
       return { worker: { ...worker, env: { KV: bindings.kv({ id: "tinygo-kv" }) } } };
+    case "grpc":
+      return {
+        worker: {
+          ...worker,
+          compatibilityDate: "2026-12-16",
+          entrypoint: "../_examples/grpc/build/worker.mjs",
+          triggers: [triggers.connect({ protocol: "tcp", port: Number(process.env.GRPC_PORT) })],
+        },
+      };
     case "sockets":
       return { worker };
     default:
