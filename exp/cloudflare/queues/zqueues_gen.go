@@ -327,12 +327,8 @@ func queueSendMetricsFromJS(v js.Value) (QueueSendMetrics, error) {
 
 func (o QueueSendMetrics) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.BacklogCount != 0 {
-		obj.Set("backlogCount", o.BacklogCount)
-	}
-	if o.BacklogBytes != 0 {
-		obj.Set("backlogBytes", o.BacklogBytes)
-	}
+	obj.Set("backlogCount", o.BacklogCount)
+	obj.Set("backlogBytes", o.BacklogBytes)
 	if !o.OldestMessageTimestamp.IsZero() {
 		obj.Set("oldestMessageTimestamp", jsrt.TimeToDate(o.OldestMessageTimestamp))
 	}
@@ -364,12 +360,8 @@ func queueSendBatchMetricsFromJS(v js.Value) (QueueSendBatchMetrics, error) {
 
 func (o QueueSendBatchMetrics) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.BacklogCount != 0 {
-		obj.Set("backlogCount", o.BacklogCount)
-	}
-	if o.BacklogBytes != 0 {
-		obj.Set("backlogBytes", o.BacklogBytes)
-	}
+	obj.Set("backlogCount", o.BacklogCount)
+	obj.Set("backlogBytes", o.BacklogBytes)
 	if !o.OldestMessageTimestamp.IsZero() {
 		obj.Set("oldestMessageTimestamp", jsrt.TimeToDate(o.OldestMessageTimestamp))
 	}
@@ -401,12 +393,8 @@ func queueMetricsFromJS(v js.Value) (QueueMetrics, error) {
 
 func (o QueueMetrics) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.BacklogCount != 0 {
-		obj.Set("backlogCount", o.BacklogCount)
-	}
-	if o.BacklogBytes != 0 {
-		obj.Set("backlogBytes", o.BacklogBytes)
-	}
+	obj.Set("backlogCount", o.BacklogCount)
+	obj.Set("backlogBytes", o.BacklogBytes)
 	if !o.OldestMessageTimestamp.IsZero() {
 		obj.Set("oldestMessageTimestamp", jsrt.TimeToDate(o.OldestMessageTimestamp))
 	}

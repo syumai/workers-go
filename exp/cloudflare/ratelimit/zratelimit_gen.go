@@ -69,9 +69,7 @@ func rateLimitOptionsFromJS(v js.Value) (RateLimitOptions, error) {
 
 func (o RateLimitOptions) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Key != "" {
-		obj.Set("key", o.Key)
-	}
+	obj.Set("key", o.Key)
 	return obj
 }
 
@@ -90,8 +88,6 @@ func rateLimitOutcomeFromJS(v js.Value) (RateLimitOutcome, error) {
 
 func (o RateLimitOutcome) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Success {
-		obj.Set("success", o.Success)
-	}
+	obj.Set("success", o.Success)
 	return obj
 }

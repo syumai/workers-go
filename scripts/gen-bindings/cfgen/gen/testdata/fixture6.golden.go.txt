@@ -31,9 +31,7 @@ func knownMetaFromJS(v js.Value) (KnownMeta, error) {
 
 func (o KnownMeta) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Kind != "" {
-		obj.Set("kind", o.Kind)
-	}
+	obj.Set("kind", o.Kind)
 	return obj
 }
 
@@ -171,9 +169,7 @@ func configRetentionFromJS(v js.Value) (ConfigRetention, error) {
 
 func (o ConfigRetention) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Days != 0 {
-		obj.Set("days", o.Days)
-	}
+	obj.Set("days", o.Days)
 	if o.Mode != "" {
 		obj.Set("mode", o.Mode)
 	}
@@ -201,9 +197,7 @@ func configRangeFromJS(v js.Value) (ConfigRange, error) {
 
 func (o ConfigRange) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Start != 0 {
-		obj.Set("start", o.Start)
-	}
+	obj.Set("start", o.Start)
 	if o.End != 0 {
 		obj.Set("end", o.End)
 	}
@@ -225,9 +219,7 @@ func catalogInfoFromJS(v js.Value) (CatalogInfo, error) {
 
 func (o CatalogInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
+	obj.Set("name", o.Name)
 	return obj
 }
 
@@ -246,9 +238,7 @@ func catalogSearchFilterFromJS(v js.Value) (CatalogSearchFilter, error) {
 
 func (o CatalogSearchFilter) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Tag != "" {
-		obj.Set("tag", o.Tag)
-	}
+	obj.Set("tag", o.Tag)
 	return obj
 }
 
@@ -271,11 +261,7 @@ func catalogSearchFromJS(v js.Value) (CatalogSearch, error) {
 
 func (o CatalogSearch) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Count != 0 {
-		obj.Set("count", o.Count)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("count", o.Count)
 	return obj
 }

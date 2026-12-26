@@ -250,9 +250,7 @@ func emailSendResultFromJS(v js.Value) (EmailSendResult, error) {
 
 func (o EmailSendResult) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.MessageID != "" {
-		obj.Set("messageId", o.MessageID)
-	}
+	obj.Set("messageId", o.MessageID)
 	return obj
 }
 
@@ -337,9 +335,7 @@ func (o EmailMessageBuilder) toJS() js.Value {
 	if !jsrt.IsNil(o.From) {
 		obj.Set("from", o.From)
 	}
-	if o.Subject != "" {
-		obj.Set("subject", o.Subject)
-	}
+	obj.Set("subject", o.Subject)
 	if !jsrt.IsNil(o.ReplyTo) {
 		obj.Set("replyTo", o.ReplyTo)
 	}
@@ -439,9 +435,7 @@ func (o EmailReplyMessageBuilder) toJS() js.Value {
 	if !jsrt.IsNil(o.From) {
 		obj.Set("from", o.From)
 	}
-	if o.Subject != "" {
-		obj.Set("subject", o.Subject)
-	}
+	obj.Set("subject", o.Subject)
 	if !jsrt.IsNil(o.ReplyTo) {
 		obj.Set("replyTo", o.ReplyTo)
 	}
@@ -487,12 +481,8 @@ func emailAddressFromJS(v js.Value) (EmailAddress, error) {
 
 func (o EmailAddress) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Email != "" {
-		obj.Set("email", o.Email)
-	}
+	obj.Set("name", o.Name)
+	obj.Set("email", o.Email)
 	return obj
 }
 

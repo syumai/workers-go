@@ -53,3 +53,16 @@ func TestQueue_SendBatch_PassesArray(t *testing.T) {
 		t.Errorf("resp.Metadata.Metrics.BacklogCount = %v, want 1", resp.Metadata.Metrics.BacklogCount)
 	}
 }
+
+func TestQueueZeroMetrics(t *testing.T) {
+	metrics := (QueueMetrics{}).toJS()
+	for _, key := range []string{"backlogCount", "backlogBytes"} {
+		if v := metrics.Get(key); v.Type() != js.TypeNumber || v.Float() != 0 {
+			t.Errorf("%s = %v, want 0", key, v)
+		}
+	}
+	// An absent optional timestamp must not be sent as a zero date.
+	if !metrics.Get("oldestMessageTimestamp").IsUndefined() {
+		t.Error("unexpected oldestMessageTimestamp")
+	}
+}

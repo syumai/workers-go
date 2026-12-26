@@ -781,6 +781,17 @@ func (p *Package) genDataToJS(sb *strings.Builder, d *ir.Decl, structName string
 		}
 		srcExpr := "o." + fieldName
 		pre, valueExpr := conv.ToJS(srcExpr)
+		// Required primitive fields have no "missing" state. In particular,
+		// a false result and an empty key are still values. Keep the existing
+		// omission policy for optional, nullable and overridden conversions.
+		if !m.Optional && !p.isForcedOptional(d.Name, m.Name) && m.Type.K == "prim" && p.typeOverride(d.Name, m.Name, "") == "" {
+			switch m.Type.Name {
+			case "boolean", "string", "number":
+				sb.WriteString(indentBlock(pre, 1))
+				fmt.Fprintf(sb, "\tobj.Set(%q, %s)\n", m.Name, valueExpr)
+				continue
+			}
+		}
 		cond := conv.OmitIfZero(srcExpr)
 		sb.WriteString("\tif " + cond + " {\n")
 		sb.WriteString(indentBlock(pre, 2))

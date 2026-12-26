@@ -44,15 +44,9 @@ func workerVersionMetadataFromJS(v js.Value) (WorkerVersionMetadata, error) {
 
 func (o WorkerVersionMetadata) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Tag != "" {
-		obj.Set("tag", o.Tag)
-	}
-	if o.Timestamp != "" {
-		obj.Set("timestamp", o.Timestamp)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("tag", o.Tag)
+	obj.Set("timestamp", o.Timestamp)
 	return obj
 }
 

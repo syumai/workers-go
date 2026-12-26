@@ -298,24 +298,14 @@ func (o IncomingRequestCFProperties) toJS() js.Value {
 	if o.ClientTcpRtt != 0 {
 		obj.Set("clientTcpRtt", o.ClientTcpRtt)
 	}
-	if o.Colo != "" {
-		obj.Set("colo", o.Colo)
-	}
+	obj.Set("colo", o.Colo)
 	if o.EdgeRequestKeepAliveStatus != 0 {
 		obj.Set("edgeRequestKeepAliveStatus", o.EdgeRequestKeepAliveStatus)
 	}
-	if o.HTTPProtocol != "" {
-		obj.Set("httpProtocol", o.HTTPProtocol)
-	}
-	if o.RequestPriority != "" {
-		obj.Set("requestPriority", o.RequestPriority)
-	}
-	if o.TLSVersion != "" {
-		obj.Set("tlsVersion", o.TLSVersion)
-	}
-	if o.TLSCipher != "" {
-		obj.Set("tlsCipher", o.TLSCipher)
-	}
+	obj.Set("httpProtocol", o.HTTPProtocol)
+	obj.Set("requestPriority", o.RequestPriority)
+	obj.Set("tlsVersion", o.TLSVersion)
+	obj.Set("tlsCipher", o.TLSCipher)
 	if o.TLSExportedAuthenticator != nil {
 		obj.Set("tlsExportedAuthenticator", (*o.TLSExportedAuthenticator).toJS())
 	}
@@ -493,24 +483,14 @@ func (o IncomingRequestCFPropertiesBase) toJS() js.Value {
 	if o.ClientTcpRtt != 0 {
 		obj.Set("clientTcpRtt", o.ClientTcpRtt)
 	}
-	if o.Colo != "" {
-		obj.Set("colo", o.Colo)
-	}
+	obj.Set("colo", o.Colo)
 	if o.EdgeRequestKeepAliveStatus != 0 {
 		obj.Set("edgeRequestKeepAliveStatus", o.EdgeRequestKeepAliveStatus)
 	}
-	if o.HTTPProtocol != "" {
-		obj.Set("httpProtocol", o.HTTPProtocol)
-	}
-	if o.RequestPriority != "" {
-		obj.Set("requestPriority", o.RequestPriority)
-	}
-	if o.TLSVersion != "" {
-		obj.Set("tlsVersion", o.TLSVersion)
-	}
-	if o.TLSCipher != "" {
-		obj.Set("tlsCipher", o.TLSCipher)
-	}
+	obj.Set("httpProtocol", o.HTTPProtocol)
+	obj.Set("requestPriority", o.RequestPriority)
+	obj.Set("tlsVersion", o.TLSVersion)
+	obj.Set("tlsCipher", o.TLSCipher)
 	if o.TLSExportedAuthenticator != nil {
 		obj.Set("tlsExportedAuthenticator", (*o.TLSExportedAuthenticator).toJS())
 	}
@@ -599,18 +579,10 @@ func incomingRequestCFPropertiesBotManagementBaseFromJS(v js.Value) (IncomingReq
 
 func (o IncomingRequestCFPropertiesBotManagementBase) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Score != 0 {
-		obj.Set("score", o.Score)
-	}
-	if o.VerifiedBot {
-		obj.Set("verifiedBot", o.VerifiedBot)
-	}
-	if o.CorporateProxy {
-		obj.Set("corporateProxy", o.CorporateProxy)
-	}
-	if o.StaticResource {
-		obj.Set("staticResource", o.StaticResource)
-	}
+	obj.Set("score", o.Score)
+	obj.Set("verifiedBot", o.VerifiedBot)
+	obj.Set("corporateProxy", o.CorporateProxy)
+	obj.Set("staticResource", o.StaticResource)
 	if len(o.DetectionIds) > 0 {
 		arr := js.Global().Get("Array").New(len(o.DetectionIds))
 		for i, e := range o.DetectionIds {
@@ -823,60 +795,24 @@ func (o IncomingRequestCFPropertiesTLSClientAuth) toJS() js.Value {
 	if o.CertRevoked != "" {
 		obj.Set("certRevoked", o.CertRevoked)
 	}
-	if o.CertIssuerDN != "" {
-		obj.Set("certIssuerDN", o.CertIssuerDN)
-	}
-	if o.CertSubjectDN != "" {
-		obj.Set("certSubjectDN", o.CertSubjectDN)
-	}
-	if o.CertIssuerDNRFC2253 != "" {
-		obj.Set("certIssuerDNRFC2253", o.CertIssuerDNRFC2253)
-	}
-	if o.CertSubjectDNRFC2253 != "" {
-		obj.Set("certSubjectDNRFC2253", o.CertSubjectDNRFC2253)
-	}
-	if o.CertIssuerDNLegacy != "" {
-		obj.Set("certIssuerDNLegacy", o.CertIssuerDNLegacy)
-	}
-	if o.CertSubjectDNLegacy != "" {
-		obj.Set("certSubjectDNLegacy", o.CertSubjectDNLegacy)
-	}
-	if o.CertSerial != "" {
-		obj.Set("certSerial", o.CertSerial)
-	}
-	if o.CertIssuerSerial != "" {
-		obj.Set("certIssuerSerial", o.CertIssuerSerial)
-	}
-	if o.CertSKI != "" {
-		obj.Set("certSKI", o.CertSKI)
-	}
-	if o.CertIssuerSKI != "" {
-		obj.Set("certIssuerSKI", o.CertIssuerSKI)
-	}
-	if o.CertFingerprintSHA1 != "" {
-		obj.Set("certFingerprintSHA1", o.CertFingerprintSHA1)
-	}
-	if o.CertFingerprintSHA256 != "" {
-		obj.Set("certFingerprintSHA256", o.CertFingerprintSHA256)
-	}
-	if o.CertNotBefore != "" {
-		obj.Set("certNotBefore", o.CertNotBefore)
-	}
-	if o.CertNotAfter != "" {
-		obj.Set("certNotAfter", o.CertNotAfter)
-	}
-	if o.CertRFC9440 != "" {
-		obj.Set("certRFC9440", o.CertRFC9440)
-	}
-	if o.CertRFC9440TooLarge {
-		obj.Set("certRFC9440TooLarge", o.CertRFC9440TooLarge)
-	}
-	if o.CertChainRFC9440 != "" {
-		obj.Set("certChainRFC9440", o.CertChainRFC9440)
-	}
-	if o.CertChainRFC9440TooLarge {
-		obj.Set("certChainRFC9440TooLarge", o.CertChainRFC9440TooLarge)
-	}
+	obj.Set("certIssuerDN", o.CertIssuerDN)
+	obj.Set("certSubjectDN", o.CertSubjectDN)
+	obj.Set("certIssuerDNRFC2253", o.CertIssuerDNRFC2253)
+	obj.Set("certSubjectDNRFC2253", o.CertSubjectDNRFC2253)
+	obj.Set("certIssuerDNLegacy", o.CertIssuerDNLegacy)
+	obj.Set("certSubjectDNLegacy", o.CertSubjectDNLegacy)
+	obj.Set("certSerial", o.CertSerial)
+	obj.Set("certIssuerSerial", o.CertIssuerSerial)
+	obj.Set("certSKI", o.CertSKI)
+	obj.Set("certIssuerSKI", o.CertIssuerSKI)
+	obj.Set("certFingerprintSHA1", o.CertFingerprintSHA1)
+	obj.Set("certFingerprintSHA256", o.CertFingerprintSHA256)
+	obj.Set("certNotBefore", o.CertNotBefore)
+	obj.Set("certNotAfter", o.CertNotAfter)
+	obj.Set("certRFC9440", o.CertRFC9440)
+	obj.Set("certRFC9440TooLarge", o.CertRFC9440TooLarge)
+	obj.Set("certChainRFC9440", o.CertChainRFC9440)
+	obj.Set("certChainRFC9440TooLarge", o.CertChainRFC9440TooLarge)
 	return obj
 }
 
@@ -1294,18 +1230,10 @@ func incomingRequestCFPropertiesExportedAuthenticatorMetadataFromJS(v js.Value) 
 
 func (o IncomingRequestCFPropertiesExportedAuthenticatorMetadata) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ClientHandshake != "" {
-		obj.Set("clientHandshake", o.ClientHandshake)
-	}
-	if o.ServerHandshake != "" {
-		obj.Set("serverHandshake", o.ServerHandshake)
-	}
-	if o.ClientFinished != "" {
-		obj.Set("clientFinished", o.ClientFinished)
-	}
-	if o.ServerFinished != "" {
-		obj.Set("serverFinished", o.ServerFinished)
-	}
+	obj.Set("clientHandshake", o.ClientHandshake)
+	obj.Set("serverHandshake", o.ServerHandshake)
+	obj.Set("clientFinished", o.ClientFinished)
+	obj.Set("serverFinished", o.ServerFinished)
 	return obj
 }
 
@@ -1375,18 +1303,10 @@ func incomingRequestCFPropertiesBotManagementEnterpriseBotManagementFromJS(v js.
 
 func (o IncomingRequestCFPropertiesBotManagementEnterpriseBotManagement) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Score != 0 {
-		obj.Set("score", o.Score)
-	}
-	if o.VerifiedBot {
-		obj.Set("verifiedBot", o.VerifiedBot)
-	}
-	if o.CorporateProxy {
-		obj.Set("corporateProxy", o.CorporateProxy)
-	}
-	if o.StaticResource {
-		obj.Set("staticResource", o.StaticResource)
-	}
+	obj.Set("score", o.Score)
+	obj.Set("verifiedBot", o.VerifiedBot)
+	obj.Set("corporateProxy", o.CorporateProxy)
+	obj.Set("staticResource", o.StaticResource)
 	if len(o.DetectionIds) > 0 {
 		arr := js.Global().Get("Array").New(len(o.DetectionIds))
 		for i, e := range o.DetectionIds {
@@ -1394,8 +1314,6 @@ func (o IncomingRequestCFPropertiesBotManagementEnterpriseBotManagement) toJS() 
 		}
 		obj.Set("detectionIds", arr)
 	}
-	if o.JA3Hash != "" {
-		obj.Set("ja3Hash", o.JA3Hash)
-	}
+	obj.Set("ja3Hash", o.JA3Hash)
 	return obj
 }

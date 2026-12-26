@@ -254,21 +254,11 @@ func (o TraceItem) toJS() js.Value {
 	if o.DurableObjectID != "" {
 		obj.Set("durableObjectId", o.DurableObjectID)
 	}
-	if o.Outcome != "" {
-		obj.Set("outcome", o.Outcome)
-	}
-	if o.ExecutionModel != "" {
-		obj.Set("executionModel", o.ExecutionModel)
-	}
-	if o.Truncated {
-		obj.Set("truncated", o.Truncated)
-	}
-	if o.CpuTime != 0 {
-		obj.Set("cpuTime", o.CpuTime)
-	}
-	if o.WallTime != 0 {
-		obj.Set("wallTime", o.WallTime)
-	}
+	obj.Set("outcome", o.Outcome)
+	obj.Set("executionModel", o.ExecutionModel)
+	obj.Set("truncated", o.Truncated)
+	obj.Set("cpuTime", o.CpuTime)
+	obj.Set("wallTime", o.WallTime)
 	return obj
 }
 
@@ -308,12 +298,8 @@ func traceLogFromJS(v js.Value) (TraceLog, error) {
 
 func (o TraceLog) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Timestamp != 0 {
-		obj.Set("timestamp", o.Timestamp)
-	}
-	if o.Level != "" {
-		obj.Set("level", o.Level)
-	}
+	obj.Set("timestamp", o.Timestamp)
+	obj.Set("level", o.Level)
 	if !jsrt.IsNil(o.Message) {
 		obj.Set("message", o.Message)
 	}
@@ -352,12 +338,8 @@ func traceLogErrorInfoFromJS(v js.Value) (TraceLogErrorInfo, error) {
 
 func (o TraceLogErrorInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Message != "" {
-		obj.Set("message", o.Message)
-	}
+	obj.Set("name", o.Name)
+	obj.Set("message", o.Message)
 	if o.Stack != "" {
 		obj.Set("stack", o.Stack)
 	}
@@ -393,15 +375,9 @@ func traceExceptionFromJS(v js.Value) (TraceException, error) {
 
 func (o TraceException) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Timestamp != 0 {
-		obj.Set("timestamp", o.Timestamp)
-	}
-	if o.Message != "" {
-		obj.Set("message", o.Message)
-	}
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
+	obj.Set("timestamp", o.Timestamp)
+	obj.Set("message", o.Message)
+	obj.Set("name", o.Name)
 	if o.Stack != "" {
 		obj.Set("stack", o.Stack)
 	}
@@ -431,12 +407,8 @@ func traceDiagnosticChannelEventFromJS(v js.Value) (TraceDiagnosticChannelEvent,
 
 func (o TraceDiagnosticChannelEvent) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Timestamp != 0 {
-		obj.Set("timestamp", o.Timestamp)
-	}
-	if o.Channel != "" {
-		obj.Set("channel", o.Channel)
-	}
+	obj.Set("timestamp", o.Timestamp)
+	obj.Set("channel", o.Channel)
 	if !jsrt.IsNil(o.Message) {
 		obj.Set("message", o.Message)
 	}
@@ -507,15 +479,9 @@ func tracePreviewInfoFromJS(v js.Value) (TracePreviewInfo, error) {
 
 func (o TracePreviewInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Slug != "" {
-		obj.Set("slug", o.Slug)
-	}
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("slug", o.Slug)
+	obj.Set("name", o.Name)
 	return obj
 }
 
@@ -629,9 +595,7 @@ func traceItemFetchEventInfoResponseFromJS(v js.Value) (TraceItemFetchEventInfoR
 
 func (o TraceItemFetchEventInfoResponse) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Status != 0 {
-		obj.Set("status", o.Status)
-	}
+	obj.Set("status", o.Status)
 	return obj
 }
 
@@ -650,9 +614,7 @@ func traceItemJsRpcEventInfoFromJS(v js.Value) (TraceItemJsRpcEventInfo, error) 
 
 func (o TraceItemJsRpcEventInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.RpcMethod != "" {
-		obj.Set("rpcMethod", o.RpcMethod)
-	}
+	obj.Set("rpcMethod", o.RpcMethod)
 	return obj
 }
 
@@ -689,12 +651,8 @@ func traceItemScheduledEventInfoFromJS(v js.Value) (TraceItemScheduledEventInfo,
 
 func (o TraceItemScheduledEventInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ScheduledTime != 0 {
-		obj.Set("scheduledTime", o.ScheduledTime)
-	}
-	if o.Cron != "" {
-		obj.Set("cron", o.Cron)
-	}
+	obj.Set("scheduledTime", o.ScheduledTime)
+	obj.Set("cron", o.Cron)
 	return obj
 }
 
@@ -738,12 +696,8 @@ func traceItemQueueEventInfoFromJS(v js.Value) (TraceItemQueueEventInfo, error) 
 
 func (o TraceItemQueueEventInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Queue != "" {
-		obj.Set("queue", o.Queue)
-	}
-	if o.BatchSize != 0 {
-		obj.Set("batchSize", o.BatchSize)
-	}
+	obj.Set("queue", o.Queue)
+	obj.Set("batchSize", o.BatchSize)
 	return obj
 }
 
@@ -770,15 +724,9 @@ func traceItemEmailEventInfoFromJS(v js.Value) (TraceItemEmailEventInfo, error) 
 
 func (o TraceItemEmailEventInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.MailFrom != "" {
-		obj.Set("mailFrom", o.MailFrom)
-	}
-	if o.RcptTo != "" {
-		obj.Set("rcptTo", o.RcptTo)
-	}
-	if o.RawSize != 0 {
-		obj.Set("rawSize", o.RawSize)
-	}
+	obj.Set("mailFrom", o.MailFrom)
+	obj.Set("rcptTo", o.RcptTo)
+	obj.Set("rawSize", o.RawSize)
 	return obj
 }
 
@@ -891,9 +839,7 @@ func traceItemHibernatableWebSocketEventInfoMessageFromJS(v js.Value) (TraceItem
 
 func (o TraceItemHibernatableWebSocketEventInfoMessage) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.WebSocketEventType != "" {
-		obj.Set("webSocketEventType", o.WebSocketEventType)
-	}
+	obj.Set("webSocketEventType", o.WebSocketEventType)
 	return obj
 }
 
@@ -920,15 +866,9 @@ func traceItemHibernatableWebSocketEventInfoCloseFromJS(v js.Value) (TraceItemHi
 
 func (o TraceItemHibernatableWebSocketEventInfoClose) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.WebSocketEventType != "" {
-		obj.Set("webSocketEventType", o.WebSocketEventType)
-	}
-	if o.Code != 0 {
-		obj.Set("code", o.Code)
-	}
-	if o.WasClean {
-		obj.Set("wasClean", o.WasClean)
-	}
+	obj.Set("webSocketEventType", o.WebSocketEventType)
+	obj.Set("code", o.Code)
+	obj.Set("wasClean", o.WasClean)
 	return obj
 }
 
@@ -947,9 +887,7 @@ func traceItemHibernatableWebSocketEventInfoErrorFromJS(v js.Value) (TraceItemHi
 
 func (o TraceItemHibernatableWebSocketEventInfoError) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.WebSocketEventType != "" {
-		obj.Set("webSocketEventType", o.WebSocketEventType)
-	}
+	obj.Set("webSocketEventType", o.WebSocketEventType)
 	return obj
 }
 
@@ -980,9 +918,7 @@ func traceItemHibernatableWebSocketEventInfoGetWebSocketEventFromJS(v js.Value) 
 
 func (o TraceItemHibernatableWebSocketEventInfoGetWebSocketEvent) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.WebSocketEventType != "" {
-		obj.Set("webSocketEventType", o.WebSocketEventType)
-	}
+	obj.Set("webSocketEventType", o.WebSocketEventType)
 	if o.Code != 0 {
 		obj.Set("code", o.Code)
 	}

@@ -466,9 +466,7 @@ func (o RoleScopedChatInput) toJS() js.Value {
 	if o.Role != "" {
 		obj.Set("role", o.Role)
 	}
-	if o.Content != "" {
-		obj.Set("content", o.Content)
-	}
+	obj.Set("content", o.Content)
 	if o.Name != "" {
 		obj.Set("name", o.Name)
 	}
@@ -682,18 +680,10 @@ func aiModelsSearchObjectFromJS(v js.Value) (AiModelsSearchObject, error) {
 
 func (o AiModelsSearchObject) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Source != 0 {
-		obj.Set("source", o.Source)
-	}
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Description != "" {
-		obj.Set("description", o.Description)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("source", o.Source)
+	obj.Set("name", o.Name)
+	obj.Set("description", o.Description)
 	if true {
 		obj.Set("task", o.Task.toJS())
 	}
@@ -737,15 +727,9 @@ func usageTagsFromJS(v js.Value) (UsageTags, error) {
 
 func (o UsageTags) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.PromptTokens != 0 {
-		obj.Set("prompt_tokens", o.PromptTokens)
-	}
-	if o.CompletionTokens != 0 {
-		obj.Set("completion_tokens", o.CompletionTokens)
-	}
-	if o.TotalTokens != 0 {
-		obj.Set("total_tokens", o.TotalTokens)
-	}
+	obj.Set("prompt_tokens", o.PromptTokens)
+	obj.Set("completion_tokens", o.CompletionTokens)
+	obj.Set("total_tokens", o.TotalTokens)
 	return obj
 }
 
@@ -823,9 +807,7 @@ func gatewayOptionsFromJS(v js.Value) (GatewayOptions, error) {
 
 func (o GatewayOptions) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
+	obj.Set("id", o.ID)
 	if o.CacheKey != "" {
 		obj.Set("cacheKey", o.CacheKey)
 	}
@@ -919,9 +901,7 @@ func aiTextGenerationResponseFormatFromJS(v js.Value) (AiTextGenerationResponseF
 
 func (o AiTextGenerationResponseFormat) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Type != "" {
-		obj.Set("type", o.Type)
-	}
+	obj.Set("type", o.Type)
 	if !jsrt.IsNil(o.JSONSchema) {
 		obj.Set("json_schema", o.JSONSchema)
 	}
@@ -947,12 +927,8 @@ func aiTextGenerationFunctionsInputFromJS(v js.Value) (AiTextGenerationFunctions
 
 func (o AiTextGenerationFunctionsInput) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Code != "" {
-		obj.Set("code", o.Code)
-	}
+	obj.Set("name", o.Name)
+	obj.Set("code", o.Code)
 	return obj
 }
 
@@ -979,15 +955,9 @@ func aIModelsSearchObjectTaskFromJS(v js.Value) (AIModelsSearchObjectTask, error
 
 func (o AIModelsSearchObjectTask) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Description != "" {
-		obj.Set("description", o.Description)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("name", o.Name)
+	obj.Set("description", o.Description)
 	return obj
 }
 
@@ -1010,11 +980,7 @@ func aIModelsSearchObjectPropertiesFromJS(v js.Value) (AIModelsSearchObjectPrope
 
 func (o AIModelsSearchObjectProperties) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.PropertyID != "" {
-		obj.Set("property_id", o.PropertyID)
-	}
-	if o.Value != "" {
-		obj.Set("value", o.Value)
-	}
+	obj.Set("property_id", o.PropertyID)
+	obj.Set("value", o.Value)
 	return obj
 }

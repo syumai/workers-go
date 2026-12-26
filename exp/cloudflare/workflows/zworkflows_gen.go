@@ -475,9 +475,7 @@ func workflowInstanceSendEventEventFromJS(v js.Value) (WorkflowInstanceSendEvent
 
 func (o WorkflowInstanceSendEventEvent) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Type != "" {
-		obj.Set("type", o.Type)
-	}
+	obj.Set("type", o.Type)
 	if !jsrt.IsNil(o.Payload) {
 		obj.Set("payload", o.Payload)
 	}
@@ -547,9 +545,7 @@ func workflowInstanceRestartOptionsFromFromJS(v js.Value) (WorkflowInstanceResta
 
 func (o WorkflowInstanceRestartOptionsFrom) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
+	obj.Set("name", o.Name)
 	if o.Count != 0 {
 		obj.Set("count", o.Count)
 	}
@@ -574,9 +570,7 @@ func workflowBatchDeleteResultDeletedFromJS(v js.Value) (WorkflowBatchDeleteResu
 
 func (o WorkflowBatchDeleteResultDeleted) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
+	obj.Set("id", o.ID)
 	return obj
 }
 
@@ -603,15 +597,9 @@ func workflowBatchDeleteResultErrorsFromJS(v js.Value) (WorkflowBatchDeleteResul
 
 func (o WorkflowBatchDeleteResultErrors) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
-	if o.Code != 0 {
-		obj.Set("code", o.Code)
-	}
-	if o.Message != "" {
-		obj.Set("message", o.Message)
-	}
+	obj.Set("id", o.ID)
+	obj.Set("code", o.Code)
+	obj.Set("message", o.Message)
 	return obj
 }
 
@@ -634,11 +622,7 @@ func instanceStatusErrorFromJS(v js.Value) (InstanceStatusError, error) {
 
 func (o InstanceStatusError) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("name", o.Name)
-	}
-	if o.Message != "" {
-		obj.Set("message", o.Message)
-	}
+	obj.Set("name", o.Name)
+	obj.Set("message", o.Message)
 	return obj
 }
