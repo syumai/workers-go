@@ -5,10 +5,9 @@
 // Package hyperdrive provides the Hyperdrive binding
 // (https://developers.cloudflare.com/hyperdrive/).
 //
-// TODO: Hyperdrive.connect returns a Socket synchronously; bridging it to
-// cloudflare/sockets' net.Conn wrapper is handwritten and not implemented
-// in this phase. Call JSValue().Call("connect") directly in the meantime
-// if you need it before the handwritten bridge lands.
+// Hyperdrive.Connect uses cloudflare/sockets to dial the binding's host
+// and port and returns a net.Conn. Use it with a Go database driver that
+// supports a custom dialer.
 package hyperdrive
 
 import (
