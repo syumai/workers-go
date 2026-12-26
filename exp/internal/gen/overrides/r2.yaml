@@ -6,6 +6,8 @@ doc: |
   R2Bucket.get and .put are each overloaded on whether "options" carries an
   extra onlyIf-as-Headers field cfgen can't express generically; only the
   plain (R2GetOptions/R2PutOptions) overload is generated, as Get/Put.
+  A missing key returns nil. When a Get precondition fails the result
+  retains its metadata but Body returns nil. Check Body before reading.
 include:
   - R2Bucket
   - R2Object
@@ -74,3 +76,7 @@ exclude:
   # bytes()/text()) and the raw Body stream cover the same ground.
   - R2ObjectBody.blob
   - R2ObjectBody.json
+handwritten:
+  # Only metadata is available when a conditional Get fails its precondition.
+  - R2ObjectBody.body
+  - R2ObjectBody.bodyUsed
