@@ -6,12 +6,11 @@ import (
 	"context"
 	"errors"
 	"io"
+	"net"
 	"os"
 	"syscall/js"
 	"testing"
 	"time"
-
-	"github.com/syumai/workers-go/internal/jsutil"
 )
 
 // These tests build *Socket directly (rather than via newSocket) so that
@@ -24,12 +23,11 @@ func TestSocket_Close_callsClose(t *testing.T) {
 
 	var closeCalled bool
 	s := &Socket{
-		ctx:           ctx,
-		cancel:        cancel,
-		reader:        pr,
-		readDeadline:  time.Now().Add(time.Hour),
-		writeDeadline: time.Now().Add(time.Hour),
-		close:         func() { closeCalled = true },
+		ctx:    ctx,
+		cancel: cancel,
+		reader: pr,
+
+		close: func() { closeCalled = true },
 	}
 
 	if err := s.Close(); err != nil {
@@ -44,8 +42,8 @@ func TestSocket_Close_callsClose(t *testing.T) {
 
 	// Close cancels the Socket's context; a Read afterwards should fail
 	// rather than block forever.
-	if _, err := s.Read(make([]byte, 1)); !errors.Is(err, os.ErrDeadlineExceeded) {
-		t.Errorf("Read() after Close error = %v, want errors.Is(_, os.ErrDeadlineExceeded)", err)
+	if _, err := s.Read(make([]byte, 1)); !errors.Is(err, net.ErrClosed) {
+		t.Errorf("Read() after Close error = %v, want errors.Is(_, net.ErrClosed)", err)
 	}
 }
 
@@ -99,25 +97,8 @@ func TestSocket_SetDeadline_write(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 
-	// Write's internal goroutine stays blocked forever on this Promise
-	// (nothing ever calls resolve/reject), so it can still be running after
-	// this test returns via the deadline below. Deliberately never Release
-	// these js.Func values (unlike jstest.Func's t.Cleanup): if they were
-	// released while that goroutine is still in flight, its later call
-	// would panic with "call to released function" instead of just leaking
-	// harmlessly until the test binary exits.
-	writerVal := jsutil.NewObject()
-	writerVal.Set("write", js.FuncOf(func(_ js.Value, _ []js.Value) any {
-		return jsutil.NewPromise(js.FuncOf(func(_ js.Value, _ []js.Value) any {
-			return js.Undefined()
-		}))
-	}))
-
-	s := &Socket{
-		ctx:       ctx,
-		cancel:    cancel,
-		writerVal: writerVal,
-	}
+	// An already expired deadline must not submit a write to JS.
+	s := &Socket{ctx: ctx, cancel: cancel}
 
 	if err := s.SetWriteDeadline(time.Now().Add(-time.Hour)); err != nil {
 		t.Fatalf("SetWriteDeadline() error = %v", err)
@@ -149,8 +130,6 @@ func TestSocket_StartTLS(t *testing.T) {
 			startTLSCalled = true
 			return upgraded.val
 		},
-		readDeadline:  time.Now().Add(time.Hour),
-		writeDeadline: time.Now().Add(time.Hour),
 	}
 
 	got := s.StartTLS()
@@ -162,5 +141,75 @@ func TestSocket_StartTLS(t *testing.T) {
 	}
 	if got == s {
 		t.Error("StartTLS() returned the same *Socket instance")
+	}
+}
+
+type blockedReader struct{ started, release chan struct{} }
+
+func (r blockedReader) Read(p []byte) (int, error) {
+	close(r.started)
+	<-r.release
+	return copy(p, "abc"), io.EOF
+}
+
+func TestPendingReadDeadline(t *testing.T) {
+	r := blockedReader{make(chan struct{}), make(chan struct{})}
+	s := &Socket{ctx: context.Background(), reader: r}
+	b := []byte("old")
+	done := make(chan error, 1)
+	go func() { _, err := s.Read(b); done <- err }()
+	<-r.started
+	s.SetReadDeadline(time.Now().Add(time.Minute))
+	s.SetReadDeadline(time.Time{})
+	s.SetReadDeadline(time.Now().Add(-time.Second))
+	select {
+	case err := <-done:
+		if !errors.Is(err, os.ErrDeadlineExceeded) {
+			t.Fatal(err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("deadline failed to interrupt Read")
+	}
+	s.SetDeadline(time.Time{})
+	close(r.release)
+	got, err := io.ReadAll(io.LimitReader(s, 2))
+	if err != nil || string(got) != "ab" {
+		t.Fatalf("first bytes: %q, %v", got, err)
+	}
+	tail, err := io.ReadAll(s)
+	if err != nil || string(tail) != "c" || string(b) != "old" {
+		t.Fatalf("tail %q, err %v, reused buffer %q", tail, err, b)
+	}
+}
+
+func TestPendingWriteDeadline(t *testing.T) {
+	started := make(chan struct{})
+	var resolve js.Value
+	executor := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		resolve = args[0]
+		return nil
+	})
+	defer executor.Release()
+	promise := js.Global().Get("Promise").New(executor)
+	write := js.FuncOf(func(_ js.Value, args []js.Value) any {
+		close(started)
+		return promise
+	})
+	defer write.Release()
+	writer := js.Global().Get("Object").New()
+	writer.Set("write", write)
+	s := &Socket{ctx: context.Background(), writerVal: writer}
+	done := make(chan error, 1)
+	go func() { _, err := s.Write([]byte("abc")); done <- err }()
+	<-started
+	defer resolve.Invoke()
+	s.SetWriteDeadline(time.Now().Add(time.Millisecond))
+	select {
+	case err := <-done:
+		if !errors.Is(err, os.ErrDeadlineExceeded) {
+			t.Fatal(err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("deadline failed to interrupt Write")
 	}
 }
