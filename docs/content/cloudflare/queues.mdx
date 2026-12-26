@@ -7,17 +7,18 @@ description: Produce messages to and consume messages from Cloudflare Queues in 
 
 ## Declare the bindings
 
-```toml
-[[queues.producers]]
-queue = "my-queue"
-binding = "QUEUE"
-
-[[queues.consumers]]
-queue = "my-queue"
-max_batch_size = 1
-max_batch_timeout = 30
-max_retries = 10
-dead_letter_queue = "my-queue-dlq"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings, triggers from "cf/config".
+env: { QUEUE: bindings.queue({ name: "my-queue" }) },
+triggers: [
+  triggers.queue({
+    name: "my-queue",
+    maxBatchSize: 1,
+    maxBatchTimeout: 30,
+    maxRetries: 10,
+    deadLetterQueue: "my-queue-dlq",
+  }),
+],
 ```
 
 ## Produce messages

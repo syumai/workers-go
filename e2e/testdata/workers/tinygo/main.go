@@ -23,7 +23,7 @@ import (
 )
 
 // kvBindingName is the KV namespace binding name declared in
-// wrangler.jsonc.
+// cloudflare.config.ts.
 const kvBindingName = "KV"
 
 func main() {
@@ -48,7 +48,7 @@ func handleHello(w http.ResponseWriter, r *http.Request) {
 
 // handleEcho reads the whole request body before writing it back.
 // io.Copy(w, req.Body) would pass the raw request ReadableStream through
-// to the JS Response, which fails under `wrangler dev`/`wrangler pages
+// to the JS Response, which fails under `cf dev`/`wrangler pages
 // dev` (miniflare) with "Body has already been used". See
 // _examples/pages-functions/main.go and
 // https://github.com/syumai/workers-go/issues/176.

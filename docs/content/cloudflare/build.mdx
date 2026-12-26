@@ -1,6 +1,6 @@
 ---
 title: Build and deploy
-description: How the Go-to-Wasm build pipeline works — workers-assets-gen, wasm_exec.js, and wrangler.
+description: How the Go-to-Wasm build pipeline works — workers-assets-gen, wasm_exec.js, and the Cloudflare CLI.
 ---
 
 A workers-go project deploys a JavaScript entry point that loads a Go Wasm binary. The templates set this up for you; this page explains the pieces.
@@ -19,13 +19,29 @@ The template `package.json` build script does two things:
    - Common assets such as the `worker.mjs` entry point.
 2. **`go build`** compiles your code with `GOOS=js GOARCH=wasm` into `build/app.wasm`.
 
-`wrangler.toml` points `main` at `./build/worker.mjs` and runs the build automatically:
+`cloudflare.config.ts` sets `worker.entrypoint` to the generated module.
 
-```toml
-main = "./build/worker.mjs"
+```ts
+import { defineConfig } from "cf/config";
 
-[build]
-command = "npm run build"
+export default defineConfig({
+  worker: {
+    name: "my-app",
+    compatibilityDate: "2026-09-23",
+    entrypoint: "./build/worker.mjs",
+  },
+});
+```
+
+The templates use Wrangler as the bundler for `cf dev` and `cf deploy`.
+Its build hook in `wrangler.config.ts` compiles the Go code automatically.
+
+```ts
+import { defineWranglerConfig } from "wrangler/experimental-config";
+
+export default defineWranglerConfig({
+  build: { command: "npm run build" },
+});
 ```
 
 ## workers-assets-gen flags
@@ -39,22 +55,22 @@ command = "npm run build"
 | [`-workflows`](/cloudflare/workflows) | comma-separated Workflow class names (e.g. `MyWorkflow,Other`) | (none) |
 | [`-entrypoints`](/cloudflare/rpc) | semicolon-separated `Name` or `Name:method1,method2` RPC entrypoint specs (e.g. `MyService:add,greet;Other`) | (none) |
 
-Each of these flags appends one subclass definition to the generated `worker.mjs` per name/spec — see the linked page for the wiring details (matching `wrangler.toml` binding, and the `Register` call on the Go side).
+Each of these flags appends one subclass definition to the generated `worker.mjs` per name/spec — see the linked page for the wiring details (matching `cloudflare.config.ts` binding, and the `Register` call on the Go side).
 
 ## Go vs TinyGo
 
 The `worker-go` template uses the standard Go toolchain (Go 1.24+). The `worker-tinygo` template uses TinyGo 0.42.0 or later, which produces a much smaller Wasm binary — worth it for faster cold starts. TinyGo 0.41.x cannot build `net/http` for Wasm.
 
-A [`durable-object-go`](https://github.com/syumai/workers-go/tree/main/_templates/cloudflare/durable-object-go) template is also available, preconfigured with the `-durable-objects` flag and a `wrangler.toml` binding/migration:
+A [`durable-object-go`](https://github.com/syumai/workers-go/tree/main/_templates/cloudflare/durable-object-go) template is also available, preconfigured with the `-durable-objects` flag and a `cloudflare.config.ts` binding and storage type:
 
 ```sh
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/durable-object-go
+npx degit syumai/workers-go/_templates/cloudflare/durable-object-go my-app
 ```
 
 ## Deploy
 
 ```bash
-npm run deploy   # wrangler deploy
+npm run deploy   # cf deploy
 ```
 
-Wrangler runs the build command, uploads the Wasm binary and the JS entry point, and publishes the worker.
+The Cloudflare CLI runs the build command, uploads the Wasm binary and the JS entry point, and publishes the worker.

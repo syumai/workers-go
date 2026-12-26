@@ -2,9 +2,11 @@
   "name": "workers-go-e2e",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.7.1",
   "devDependencies": {
-    "wrangler": "^4.123.0"
+    "cf": "1.2.0",
+    "wrangler": "^4.176.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

@@ -10,9 +10,7 @@
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Commands
@@ -20,6 +18,6 @@ This project requires these tools to be installed globally.
 ```
 make dev                  # run dev server
 make build                # build Go Wasm binary
-make create-kv-namespace  # creates a kv namespace - add binding to wrangler.toml before deploy
+make create-kv-namespace  # creates a kv namespace - set the returned id in bindings.kv in cloudflare.config.ts before deploy
 make deploy               # deploy worker
 ```

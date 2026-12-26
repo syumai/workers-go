@@ -10,7 +10,7 @@ import (
 )
 
 // versionMetadataBinding is the version_metadata binding name declared in
-// wrangler.jsonc.
+// cloudflare.config.ts.
 const versionMetadataBinding = "CF_VERSION_METADATA"
 
 // versionMetadataResponse is the JSON shape of GET /versions: the fields
@@ -24,7 +24,7 @@ type versionMetadataResponse struct {
 
 // handleVersions resolves the version_metadata binding and returns its
 // id, tag, and timestamp. A resolve or encode error is returned as 500
-// with the error text so the e2e test can see what wrangler dev produced.
+// with the error text so the e2e test can see what cf dev produced.
 func handleVersions(w http.ResponseWriter, r *http.Request) {
 	meta, err := versions.NewWorkerVersionMetadata(versionMetadataBinding)
 	if err != nil {

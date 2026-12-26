@@ -36,14 +36,16 @@ func main() {
 
 ### Requirements
 
-* Node.js (and npm)
+* Node.js 24 and npm
 * Go 1.24.0 or later
 
 ### Create a new Worker project
 
 ```console
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/worker-go
+npx degit syumai/workers-go/_templates/cloudflare/worker-go my-app
 ```
+
+Choose a unique Worker name in `cloudflare.config.ts` before deploying.
 
 ### Initialize the project
 
@@ -51,7 +53,8 @@ npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templat
 
 ```console
 cd my-app
-go mod init
+npm install
+go mod init example.com/my-app
 go mod tidy
 ```
 

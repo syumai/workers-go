@@ -17,9 +17,7 @@ Workflow, whether or not it hosts that class itself.
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Supported commands
@@ -39,7 +37,7 @@ appends the class definition `worker.mjs` needs
 
 1. Start the dev server.
 ```sh
-wrangler dev
+make dev
 ```
 
 2. Create a new `MyWorkflow` instance:

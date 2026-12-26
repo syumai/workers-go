@@ -8,9 +8,10 @@ The `browser-go` template runs the same `http.Handler` inside a browser: the Go 
 ## Create a project
 
 ```bash
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/browser/browser-go
+npx degit syumai/workers-go/_templates/browser/browser-go my-app
 cd my-app
-go mod init
+npm install
+go mod init example.com/my-app
 go mod tidy
 npm start
 ```

@@ -1,0 +1,5 @@
+{
+  "name": "workers-go-examples",
+  "private": true,
+  "packageManager": "pnpm@10.7.1"
+}

@@ -16,7 +16,7 @@ import (
 )
 
 // notebookClassName matches workers-assets-gen's -durable-objects flag and
-// wrangler.jsonc's class_name for the NOTEBOOK binding.
+// cloudflare.config.ts's exportName for the NOTEBOOK binding.
 const notebookClassName = "Notebook"
 
 // notebook is a SQLite-backed Durable Object. Each HTTP path exercises one

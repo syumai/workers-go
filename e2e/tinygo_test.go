@@ -34,7 +34,7 @@ func TestTinyGo(t *testing.T) {
 		t.Fatalf("failed to build tinygo fixture: %v", err)
 	}
 
-	w := startWrangler(t, "tinygo")
+	w := startWorker(t, "tinygo")
 
 	t.Run("hello", func(t *testing.T) {
 		resp, body := w.Get(t, "/hello")

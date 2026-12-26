@@ -26,7 +26,7 @@ func testCronFires(w *worker) func(t *testing.T) {
 		if testing.Short() {
 			t.Skip("skipping e2e test in short mode")
 		}
-		const wantCron = "* * * * *" // must match wrangler.jsonc's triggers.crons entry
+		const wantCron = "* * * * *" // must match cloudflare.config.ts's triggers.scheduled entry
 
 		schedResp, schedBody := w.Scheduled(t, wantCron)
 		if schedResp.StatusCode != http.StatusOK {

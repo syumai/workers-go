@@ -1,6 +1,6 @@
 .PHONY: dev
 dev:
-	wrangler dev
+	pnpm exec cf dev
 
 .PHONY: build
 build:
@@ -9,11 +9,11 @@ build:
 
 .PHONY: deploy
 deploy:
-	wrangler deploy
+	pnpm exec cf deploy
 
 # Deploys onto a Cloudflare temporary account. Same credential requirement
-# as `wrangler dev`: the AI binding is accepted there, and the embedding
+# as `cf dev`: the AI binding is accepted there, and the embedding
 # call runs against Workers AI.
 .PHONY: deploy-temporary
 deploy-temporary:
-	wrangler deploy --temporary
+	pnpm exec cf deploy --temporary-account

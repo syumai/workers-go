@@ -10,7 +10,7 @@ import (
 )
 
 // handleCF reports the incoming request's Cloudflare-specific properties
-// (request.cf). Under `wrangler dev` without --remote, request.cf may or
+// (request.cf). Under `cf dev` without --remote, request.cf may or
 // may not be populated depending on the wrangler version; this handler
 // surfaces whatever fetch.NewIncomingProperties actually returns (200 with
 // the properties, or 500 with its error) so the e2e test can pin down the

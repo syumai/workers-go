@@ -47,7 +47,7 @@ func TestSockets(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping e2e test in short mode")
 	}
-	w := startWrangler(t, "sockets")
+	w := startWorker(t, "sockets")
 
 	t.Run("echo", func(t *testing.T) {
 		port := startTCPEchoServer(t)

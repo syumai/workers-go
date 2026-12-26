@@ -13,10 +13,10 @@ The `exp/cloudflare/tail` package lives under `exp/cloudflare` and is experiment
 
 ## Point a producer at the tail worker
 
-There is no trigger key in the tail worker's own wrangler.toml. Instead, add a `tail_consumers` entry to the *producer* worker's wrangler.toml, naming the tail worker's service:
+Add a `tailConsumers` entry to the *producer* worker's `cloudflare.config.ts`, naming the tail worker's service:
 
-```toml
-tail_consumers = [{ service = "tail-worker" }]
+```ts
+tailConsumers: [{ worker: "tail-worker" }],
 ```
 
 ## Handle trace events

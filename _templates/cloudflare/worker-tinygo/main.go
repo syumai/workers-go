@@ -16,7 +16,7 @@ func main() {
 	http.HandleFunc("/echo", func(w http.ResponseWriter, req *http.Request) {
 		// Read the whole body first: io.Copy(w, req.Body) would pass the raw
 		// request ReadableStream through to the JS Response, which fails under
-		// `wrangler dev` (miniflare) with "Body has already been used".
+		// `cf dev` (miniflare) with "Body has already been used".
 		// See https://github.com/syumai/workers-go/issues/176.
 		b, err := io.ReadAll(req.Body)
 		if err != nil {

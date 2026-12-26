@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

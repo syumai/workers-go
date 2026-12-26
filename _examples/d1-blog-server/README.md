@@ -56,9 +56,7 @@ $ curl 'https://d1-blog-server.syumai.workers.dev/articles'
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.24.0 or later
 
 ### Commands
@@ -71,9 +69,9 @@ make build         # build Go Wasm binary
 
 # production
 make create-db # create production DB
-# copy binding to wrangler.toml
-make init-db   # initialize production DB (remove all rows)
+# add the returned id to bindings.d1 in cloudflare.config.ts
+make init-db DB_ID=<database-id> # initialize production DB (remove all rows)
 make deploy    # deploy worker
 ```
 
-* Notice: This example uses raw SQL commands to initialize the DB for simplicity, but in general you should use `wrangler d1 migrations` for your application.
+* Notice: This example uses raw SQL commands to initialize the DB for simplicity, but in general you should use `cf d1 migrations` for your application.

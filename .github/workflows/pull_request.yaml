@@ -76,7 +76,7 @@ jobs:
         run: make check-generated
 
   e2e:
-    name: E2E (wrangler)
+    name: E2E (cf)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -132,6 +132,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: _examples/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install example dependencies
+        run: pnpm -C _examples install --frozen-lockfile
+
       - name: Setup Golang
         uses: actions/setup-go@v5
         with:
@@ -140,6 +153,9 @@ jobs:
       - name: Build examples
         shell: bash
         run: make build-examples
+
+      - name: Check the shared Cloudflare toolchain
+        run: pnpm -C _examples/hello exec cf deploy --dry-run
 
   tinygo:
     name: Build TinyGo templates and examples

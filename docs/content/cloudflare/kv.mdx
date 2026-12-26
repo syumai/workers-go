@@ -7,10 +7,11 @@ description: Read, write, list, and delete keys in a Cloudflare Workers KV names
 
 ## Declare the binding
 
-```toml
-[[kv_namespaces]]
-binding = "COUNTER"
-id = "<your namespace id>"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  COUNTER: bindings.kv({ id: "<your namespace id>" }),
+},
 ```
 
 ## Connect to a namespace

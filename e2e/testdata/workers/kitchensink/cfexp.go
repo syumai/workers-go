@@ -52,7 +52,7 @@ type cfExpResponse struct {
 // handleCFExp decodes the incoming request's Cloudflare edge metadata via
 // exp/cloudflare/cf.FromRequest (the generated IncomingRequestCFProperties
 // path) and returns it as JSON. A decode error is returned as 500 with the
-// error text so the e2e test can see what wrangler dev actually produced.
+// error text so the e2e test can see what cf dev actually produced.
 func handleCFExp(w http.ResponseWriter, r *http.Request) {
 	props, err := cf.FromRequest(r)
 	if err != nil {

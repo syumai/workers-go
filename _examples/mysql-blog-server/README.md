@@ -52,9 +52,7 @@ $ curl 'http://localhost:8787/articles'
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * go
 
 ### Setup MySQL DB
@@ -63,7 +61,7 @@ This project requires these tools to be installed globally.
   - Connection setting: `.dev.vars.example` (please rename to `.dev.vars`.)
   - Initial migration SQL: `schema.sql`
 * If you want to deploy this app to production, please set `MYSQL_DSN` to your Worker secrets.
-  - Run: `npx wrangler secret put MYSQL_DSN`.
+  - Run: `pnpm exec cf deploy --secrets-file .dev.vars`.
 
 ### Commands
 

@@ -3,14 +3,15 @@
 workers-go targets `GOOS=js GOARCH=wasm`, so most of the code cannot run on a
 plain host. Tests are split into layers so that everything that can run under
 Node.js does, and only what needs a real Workers runtime goes through
-`wrangler dev`.
+`cf dev`. The Pages Functions fixture uses `wrangler pages dev` because
+`cf` has no Pages development server.
 
 | Layer | Runs on | What it covers | Command |
 | --- | --- | --- | --- |
 | L0 pure Go | Node.js (wasm) or host | Logic that never touches JS (`RedirectMode.IsValid`, `Socket` deadlines, `workers-assets-gen`, `handler.go`) | `make test` / `make test-host` |
 | L1 fake JS | Node.js (wasm) | Conversions and option builders fed with `js.ValueOf`, plus every binding API (KV / R2 / D1 / Queues / Cache / DO stub / fetch) driven through a fake JS object built with `js.FuncOf` | `make test` |
 | L2 binding contract | Node.js (wasm) | The functions Go registers on `context.binding` (`handleRequest`, `runScheduler`, `handleQueueMessageBatch`, `runHonoMiddleware`), invoked the way `worker.mjs` does | `make test` |
-| L3 end-to-end | `wrangler dev` (workerd) | Real `worker.mjs` + `app.wasm` fixtures under `e2e/testdata/workers`: HTTP, KV, R2, D1, Queues, cron, Durable Objects, `connect()`, `cf.FromRequest`, version metadata, rate limiting, Images `Info`/resize, Analytics Engine `WriteDataPoint` (the local binding accepts the write and discards the point; there is no local read), Workers AI `Run` (skipped when wrangler has no Cloudflare account), Workflows (`CreateBatch`, `SendEvent`/`WaitForEvent`, pause/resume/terminate), Pages, TinyGo | `make test-e2e` |
+| L3 end-to-end | `cf dev` (workerd) | Real `worker.mjs` + `app.wasm` fixtures under `e2e/testdata/workers`: HTTP, KV, R2, D1, Queues, cron, Durable Objects, `connect()`, `cf.FromRequest`, version metadata, rate limiting, Images `Info`/resize, Analytics Engine `WriteDataPoint` (the local binding accepts the write and discards the point; there is no local read), Workers AI `Run` (skipped when cf has no Cloudflare account), Workflows (`CreateBatch`, `SendEvent`/`WaitForEvent`, pause/resume/terminate), Pages, TinyGo | `make test-e2e` |
 
 `make test-all` runs all of them.
 
@@ -19,7 +20,7 @@ Node.js does, and only what needs a real Workers runtime goes through
 ```sh
 make test            # GOOS=js GOARCH=wasm go test ./... under Node.js (testdata/wasm runner)
 make test-host       # host-only packages: . ./cmd/...
-make test-e2e        # go test -tags e2e ./e2e/... (starts wrangler dev per fixture)
+make test-e2e        # go test -tags e2e ./e2e/... (starts cf dev per fixture)
 E2E_TINYGO=1 make test-e2e   # also build and test the TinyGo fixture
 make check-generated # regenerate testdata/wasm and cmd/workers-assets-gen/assets, fail on diff
 ```

@@ -9,20 +9,16 @@ logs a summary of each, using
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.21 or later
 
 ### Setup
 
 1. Deploy this Worker (`make deploy`).
-2. In the *producer* Worker you want to observe, add a `tail_consumers`
-   entry to its `wrangler.toml` pointing at this Worker's name (there is no
-   key on this Worker's own `wrangler.toml` for the inbound trigger — see
-   the comment there):
-   ```toml
-   tail_consumers = [{ service = "tail-worker" }]
+2. In the *producer* Worker you want to observe, set
+   `worker.tailConsumers` in `cloudflare.config.ts`.
+   ```ts
+   tailConsumers: [{ worker: "tail-worker" }],
    ```
 3. Deploy the producer Worker. Every invocation it handles now also
    delivers a batch of `TraceItem`s to this Worker's `tail(events, env,

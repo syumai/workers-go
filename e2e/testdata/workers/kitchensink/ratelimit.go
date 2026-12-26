@@ -10,7 +10,7 @@ import (
 )
 
 // rateLimitBinding is the ratelimits binding name declared in
-// wrangler.jsonc. The configured simple limit is intentionally tiny so the
+// cloudflare.config.ts. The configured simple limit is intentionally tiny so the
 // e2e test can observe both an allowed call and a rejected one.
 const rateLimitBinding = "RATE_LIMITER"
 

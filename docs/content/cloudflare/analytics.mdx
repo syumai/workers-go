@@ -13,10 +13,11 @@ This package lives under `exp/cloudflare` and its API may change.
 
 ## Declare the binding
 
-```toml
-[[analytics_engine_datasets]]
-binding = "DATASET"
-dataset = "my_dataset"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  DATASET: bindings.analyticsEngineDataset({ name: "my_dataset" }),
+},
 ```
 
 The dataset is created automatically the first time you write to it.

@@ -26,11 +26,10 @@ check-generated:
 
 .PHONY: build-examples
 build-examples:
-	for dir in $(shell find ./_examples -maxdepth 1 -type d); do \
-		if [ $$dir = "./_examples" ]; then continue; fi; \
+	set -e; for mod in ./_examples/*/go.mod; do \
+		dir=$${mod%/go.mod}; \
 		echo 'build:' $$dir; \
-		cd $$dir && GOOS=js GOARCH=wasm go build -o ./build/app.wasm; \
-		cd ../../; \
+		GOOS=js GOARCH=wasm go build -C "$$dir" -o ./build/app.wasm; \
 	done
 
 .PHONY: gen-wasm-exec

@@ -44,9 +44,8 @@ its entry file and triggers — Cloudflare's worker exports
     ```js
     export class Counter extends GoDurableObject { static goClassName = "Counter"; }
     ```
-    Each name must match the `class_name` used in `wrangler.toml`'s
-    `[[durable_objects.bindings]]` (and the corresponding
-    `new_classes`/`new_sqlite_classes` migration entry), and the `className`
+    Each name must match the binding’s `exportName` and the matching key in
+    `worker.exports` in `cloudflare.config.ts`, and the `className`
     passed to `durableobjects.Register` on the Go side (see
     `exp/cloudflare/durableobjects`). Omitting the flag leaves `worker.mjs`
     without any Durable Object class, as before.
@@ -58,8 +57,8 @@ its entry file and triggers — Cloudflare's worker exports
     ```js
     export class MyWorkflow extends GoWorkflowEntrypoint { static goClassName = "MyWorkflow"; }
     ```
-    Each name must match the `class_name` used in `wrangler.toml`'s
-    `[[workflows]]`, and the `className` passed to `workflows.Register` on
+    Each name must match the binding’s `exportName` and the matching key in
+    `worker.exports` in `cloudflare.config.ts`, and the `className` passed to `workflows.Register` on
     the Go side (see `exp/cloudflare/workflows`). Omitting the flag leaves
     `worker.mjs` without any Workflow class, as before.
 * `-entrypoints` (Cloudflare runtime only)
@@ -77,8 +76,8 @@ its entry file and triggers — Cloudflare's worker exports
       async fetch(req) { return (await this._bind()).handleEntrypointFetch(req); }
     }
     ```
-    Each name must match the `entrypoint` used in `wrangler.toml`'s
-    `[[services]]` (when reached via a Service binding), and the `className`
+    Each name must match the binding’s `exportName` in
+    `cloudflare.config.ts` (when reached via a Service binding), and the `className`
     passed to `rpc.Register`/`rpc.RegisterFetch` on the Go side (see
     `exp/cloudflare/rpc`). Omitting the flag leaves `worker.mjs` without any
     WorkerEntrypoint class, as before.

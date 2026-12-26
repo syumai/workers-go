@@ -13,9 +13,11 @@ This package lives under `exp/cloudflare` and its API may change.
 
 ## Declare the binding
 
-```toml
-[images]
-binding = "IMAGES"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+env: {
+  IMAGES: bindings.images({}),
+},
 ```
 
 ## Resolve the binding

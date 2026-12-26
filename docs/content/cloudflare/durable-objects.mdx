@@ -99,29 +99,28 @@ This appends one subclass per name to the generated `worker.mjs`:
 export class Counter extends GoDurableObject { static goClassName = "Counter"; }
 ```
 
-Then declare the binding and a migration in `wrangler.toml`:
+Then declare the binding and its storage type in `cloudflare.config.ts`:
 
-```toml
-[[durable_objects.bindings]]
-name = "COUNTER"
-class_name = "Counter"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Counter"]
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings, exports from "cf/config".
+name: "durable-object-go",
+env: {
+  COUNTER: bindings.durableObject({ worker: "durable-object-go", exportName: "Counter" }),
+},
+exports: { Counter: exports.durableObject({ storage: "sqlite" }) },
 ```
 
-The class name passed to `-durable-objects`, `wrangler.toml`'s `class_name`, and `durableobjects.Register` must all match exactly.
+The class name passed to `-durable-objects`, the binding’s `exportName`, and `durableobjects.Register` must all match exactly.
 
 For a ready-made project layout, start from the template:
 
 ```sh
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/durable-object-go
+npx degit syumai/workers-go/_templates/cloudflare/durable-object-go my-app
 ```
 
 ## Call a stub
 
-A Worker that only calls a Durable Object still needs a `durable_objects` binding for the class. Resolve the namespace, derive an ID with `IdFromName`, get the stub, and call `Fetch` with an ordinary `*http.Request`.
+A Worker that only calls a Durable Object still needs a `bindings.durableObject` binding for the class. Resolve the namespace, derive an ID with `IdFromName`, get the stub, and call `Fetch` with an ordinary `*http.Request`.
 
 ```go
 ns, err := cloudflare.NewDurableObjectNamespace("COUNTER")

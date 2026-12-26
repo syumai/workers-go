@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "build": "go run github.com/syumai/workers-go/cmd/workers-assets-gen -mode=go -runtime=browser -o ./public/build && GOOS=js GOARCH=wasm go build -o ./public/build/app.wasm .",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev"
+    "deploy": "pnpm run build && cf deploy",
+    "dev": "pnpm run build && cf dev",
+    "start": "pnpm run build && cf dev"
   },
   "devDependencies": {
-    "wrangler": "^4.9.1"
-  }
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  },
+  "type": "module"
 }

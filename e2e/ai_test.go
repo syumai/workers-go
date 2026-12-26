@@ -5,6 +5,7 @@ package e2e
 import (
 	"encoding/json"
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -17,16 +18,18 @@ type aiResponse struct {
 	Shape  []float64 `json:"shape"`
 }
 
-// TestAIEmbeddings starts the kitchensink wasm with wrangler.ai.jsonc.
-// The AI binding has no local simulator, so wrangler opens a remote proxy
-// before it is ready. Without CLOUDFLARE_API_TOKEN that startup fails and
-// the test skips. With an account, GET /ai must return a positive
+// TestAIEmbeddings starts the kitchensink wasm with the ai mode.
+// The AI binding has no local simulator, so cf opens a remote proxy
+// before it is ready. With an account, GET /ai must return a positive
 // embedding length for @cf/baai/bge-base-en-v1.5.
 func TestAIEmbeddings(t *testing.T) {
-	w := startWranglerWith(t, "kitchensink", wranglerOptions{
-		configName:       "wrangler.ai.jsonc",
-		skipOnRemoteAuth: true,
-	})
+	// Without credentials cf can exit with only "[object Object]" on
+	// GitHub Actions. Check before starting the remote proxy there.
+	// Local runs can also authenticate via the CLI's saved login.
+	if os.Getenv("GITHUB_ACTIONS") == "true" && os.Getenv("CLOUDFLARE_API_TOKEN") == "" {
+		t.Skip("Workers AI requires CLOUDFLARE_API_TOKEN on GitHub Actions")
+	}
+	w := startWorker(t, "ai")
 	t.Run("embeddings", func(t *testing.T) {
 		// The first remote Workers AI call can sit behind a cold proxy.
 		restore := extendClientTimeout(w, 45*time.Second)
@@ -54,7 +57,7 @@ func TestAIEmbeddings(t *testing.T) {
 	})
 }
 
-// remoteBindingStartupUnavailable reports whether wrangler's own log shows
+// remoteBindingStartupUnavailable reports whether cf's own log shows
 // that dev exited because a remote binding had no Cloudflare credentials.
 func remoteBindingStartupUnavailable(logs string) bool {
 	return remoteBindingUnavailable(http.StatusBadGateway, logs) ||
@@ -77,7 +80,7 @@ func extendClientTimeout(w *worker, d time.Duration) func() {
 	return func() { w.Client.Timeout = prev }
 }
 
-// skipIfRemoteBindingUnavailable skips when a local wrangler binding
+// skipIfRemoteBindingUnavailable skips when a local cf binding
 // proxied the call to Cloudflare and this environment has no account.
 // Other failures stay failures: a decoder panic or a deprecated model
 // must not be reported as a skip.
@@ -91,7 +94,7 @@ func skipIfRemoteBindingUnavailable(t *testing.T, binding string, status int, bo
 		msg = msg[:500]
 	}
 	msg = strings.TrimSpace(msg)
-	t.Skipf("skipping: %s binding is unavailable without a Cloudflare account (local wrangler dev proxies it remotely): %s", binding, msg)
+	t.Skipf("skipping: %s binding is unavailable without a Cloudflare account (local cf dev proxies it remotely): %s", binding, msg)
 }
 
 func remoteBindingUnavailable(status int, body string) bool {

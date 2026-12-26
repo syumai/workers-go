@@ -64,7 +64,7 @@ func main() {
 	// Register must run before workers.Serve: it tells
 	// exp/cloudflare/workflows how to run "MyWorkflow"'s run(event, step)
 	// -- see cmd/workers-assets-gen's -workflows=MyWorkflow flag (Makefile)
-	// and wrangler.toml's [[workflows]] class_name, both of which must name
+	// and cloudflare.config.ts's exportName, both of which must name
 	// the class the same way.
 	workflows.Register("MyWorkflow", runMyWorkflow)
 

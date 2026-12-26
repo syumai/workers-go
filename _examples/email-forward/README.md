@@ -9,9 +9,7 @@ and forwards it to a verified destination address, using
 
 ### Requirements
 
-This project requires these tools to be installed globally.
-
-* wrangler
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 * Go 1.21 or later
 
 ### Setup
@@ -21,9 +19,7 @@ This project requires these tools to be installed globally.
    control of an address before Workers may forward mail to it).
 2. Deploy the Worker (`make deploy`).
 3. In the dashboard, under Email > Email Routing, create a route with a
-   "Send to a Worker" action pointing at this Worker. `wrangler.toml` has
-   no key for this: the inbound trigger is configured on the zone, not in
-   the Worker's own config.
+   "Send to a Worker" action pointing at this Worker.
 
 ### Commands
 

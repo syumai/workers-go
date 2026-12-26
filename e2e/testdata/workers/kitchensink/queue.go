@@ -158,7 +158,7 @@ type queueReceipt struct {
 // consumeQueue is the QUEUE consumer. Text bodies are also written under
 // queueReceivedKeyPrefix so GET /queue/received keeps its plain-string
 // contract. Every message, whatever its content type, gets a queueReceipt
-// under queueMetaKeyPrefix. State lives in KV because wrangler dev reloads
+// under queueMetaKeyPrefix. State lives in KV because cf dev reloads
 // the isolate and would drop an in-memory buffer.
 func consumeQueue(batch *queues.MessageBatch) error {
 	ns, err := kv.NewNamespace(kvBindingName)

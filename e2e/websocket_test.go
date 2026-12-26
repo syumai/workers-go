@@ -28,7 +28,7 @@ const closeReplyTimeout = 5 * time.Second
 // close; the assertion that matters is that a Close frame comes back
 // promptly.
 func TestWebSocket(t *testing.T) {
-	w := startWrangler(t, "websocket")
+	w := startWorker(t, "websocket")
 
 	t.Run("client close", func(t *testing.T) {
 		ws := dialWebSocket(t, w.BaseURL, "/ws")

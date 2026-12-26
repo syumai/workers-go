@@ -12,7 +12,7 @@ import (
 )
 
 // versionMetadataResponse mirrors
-// testdata/workers/kitchensink/versions.go. Local wrangler dev fills these
+// testdata/workers/kitchensink/versions.go. Local cf dev fills these
 // from miniflare (a fresh UUID, an empty tag, and an ISO timestamp) rather
 // than a deployed version, so the test checks shape, not exact values.
 type versionMetadataResponse struct {

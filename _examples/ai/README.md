@@ -8,18 +8,18 @@ Calls [Workers AI](https://developers.cloudflare.com/workers-ai/) through
 `shape`. It does not check the vector values. `@cf/meta/llama-3.1-8b-instruct`
 is not used: Workers AI rejects it with error 5028 (deprecated 2026-05-30).
 
-Local `wrangler dev` does not run the model inside workerd. The AI binding
+Local `cf dev` does not run the model inside workerd. The AI binding
 proxies to Cloudflare, so this example needs an account.
 
 ## Requirements
 
 * Go 1.22 or later
-* [Wrangler](https://developers.cloudflare.com/workers/wrangler/) 4
+* Node.js 24 and pnpm (run `pnpm -C .. install` once for [all examples](../README.md))
 
 ## Run locally
 
 ```sh
-wrangler login
+pnpm exec cf auth login
 # or export CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
 
 make dev
@@ -32,7 +32,7 @@ example does not treat any other positive length as a failure.
 
 ## Deploy to a temporary account
 
-`wrangler deploy --temporary` creates a short-lived workers.dev URL on a
+`pnpm exec cf deploy --temporary-account` creates a short-lived workers.dev URL on a
 temporary Cloudflare account. The AI binding is accepted there.
 
 ```sh
@@ -41,5 +41,5 @@ make deploy-temporary
 curl -sS https://<printed-host>/
 ```
 
-`make deploy` deploys to the account `wrangler login` selected, instead of a
+`make deploy` deploys to the account `pnpm exec cf auth login` selected, instead of a
 temporary one.

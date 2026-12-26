@@ -108,20 +108,20 @@ export class MyService extends GoWorkerEntrypoint {
 }
 ```
 
-The name passed here, the `className` given to `rpc.Register`/`rpc.RegisterFetch`, and (for a Service binding) `wrangler.toml`'s `[[services]] entrypoint` must all match exactly.
+The name passed here, the `className` given to `rpc.Register`/`rpc.RegisterFetch`, and (for a Service binding) the binding’s `exportName` must all match exactly.
 
-Point a Service binding at it in `wrangler.toml` — including from the same Worker, to call its own entrypoint:
+Point a Service binding at it in `cloudflare.config.ts` — including from the same Worker, to call its own entrypoint:
 
-```toml
-compatibility_date = "2024-04-03"
-
-[[services]]
-binding = "SELF"
-service = "rpc-go"
-entrypoint = "MyService"
+```ts
+// Inside worker in cloudflare.config.ts. Import bindings from "cf/config".
+name: "rpc-go",
+compatibilityDate: "2024-04-03",
+env: {
+  SELF: bindings.worker({ worker: "rpc-go", exportName: "MyService" }),
+},
 ```
 
-Workers RPC requires `compatibility_date` of `2024-04-03` or later (or the `rpc` compatibility flag on an earlier date).
+Workers RPC requires `compatibilityDate` of `2024-04-03` or later (or the `rpc` compatibility flag on an earlier date).
 
 ## Example project
 

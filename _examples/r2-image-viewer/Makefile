@@ -1,6 +1,6 @@
 .PHONY: dev
 dev:
-	wrangler dev
+	pnpm exec cf dev
 
 .PHONY: build
 build:
@@ -9,8 +9,8 @@ build:
 
 .PHONY: create-bucket
 create-bucket:
-	wrangler r2 bucket create r2-image-viewer
+	pnpm exec cf r2 buckets create --name r2-image-viewer
 
 .PHONY: deploy
 deploy:
-	wrangler deploy
+	pnpm exec cf deploy

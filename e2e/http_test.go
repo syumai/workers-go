@@ -72,16 +72,16 @@ type cfExpResponse struct {
 // subtest polls GET /waituntil/result for the deferred write to land.
 const waitUntilPollTimeout = 5 * time.Second
 
-// TestKitchenSink starts a single `wrangler dev` instance for the
+// TestKitchenSink starts a single `cf dev` instance for the
 // kitchensink fixture and runs every kitchensink-backed check as a
-// subtest, so the ~1-2s wrangler startup cost is paid once. KV-specific
+// subtest, so the ~1-2s cf startup cost is paid once. KV-specific
 // subtests live in kv_test.go; both files contribute t.Run cases to this
 // same test function.
 func TestKitchenSink(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping e2e test in short mode")
 	}
-	w := startWrangler(t, "kitchensink")
+	w := startWorker(t, "kitchensink")
 
 	t.Run("hello", func(t *testing.T) {
 		resp, body := w.Get(t, "/healthz")
@@ -230,7 +230,7 @@ func TestKitchenSink(t *testing.T) {
 		case http.StatusInternalServerError:
 			// fetch.NewIncomingProperties (cloudflare/fetch/property.go)
 			// returns this exact error when the trigger object has no "cf"
-			// property, which is the case under some wrangler dev
+			// property, which is the case under some cf dev
 			// configurations that don't populate request.cf locally.
 			const wantErr = "runtime is not cloudflare"
 			if got := strings.TrimSpace(body); got != wantErr {
@@ -290,9 +290,8 @@ func TestKitchenSink(t *testing.T) {
 }
 
 // testCFExpFromRequest checks exp/cloudflare/cf.FromRequest against the cf
-// object wrangler dev (workerd) actually attaches to a local fetch.
-// Fields that only exist on the production edge (Cloudflare for SaaS
-// hostMetadata, a Bot Management clientTrustScore) are asserted absent.
+// object cf dev (workerd) actually attaches to a local fetch.
+// Cloudflare for SaaS hostMetadata is absent in local development.
 // Coarse geo fields are asserted present but not equal to a particular
 // colo: workerd fills them from a cf.json lookup for the machine's
 // address. Finer fields (city, region, postalCode, metroCode) and
@@ -318,11 +317,10 @@ func testCFExpFromRequest(w *worker) func(*testing.T) {
 		if got.EdgeRequestKeepAliveStatus != 1 {
 			t.Errorf("edgeRequestKeepAliveStatus = %d, want 1", got.EdgeRequestKeepAliveStatus)
 		}
-		// No Bot Management add-on locally, so the deprecated duplicate
-		// score is omitted and decodes as 0. The botManagement object
-		// itself is still present.
-		if got.ClientTrustScore != 0 {
-			t.Errorf("clientTrustScore = %v, want 0", got.ClientTrustScore)
+		// Local metadata can omit the deprecated duplicate score. When
+		// present it should agree with botManagement.score.
+		if got.ClientTrustScore != 0 && got.ClientTrustScore != got.BotManagementScore {
+			t.Errorf("clientTrustScore = %v, want 0 or botManagement.score (%v)", got.ClientTrustScore, got.BotManagementScore)
 		}
 		if !got.HasBotManagement || !got.HasBotManagementScore {
 			t.Errorf("botManagement missing (has=%v scorePresent=%v)", got.HasBotManagement, got.HasBotManagementScore)

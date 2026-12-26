@@ -32,7 +32,7 @@ func TestWorkflow(t *testing.T) {
 	if testing.Short() {
 		t.Skip("skipping e2e test in short mode")
 	}
-	w := startWrangler(t, "workflow")
+	w := startWorker(t, "workflow")
 
 	t.Run("create_batch", testWorkflowCreateBatch(w))
 	t.Run("send_event", testWorkflowSendEvent(w))

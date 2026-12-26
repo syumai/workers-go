@@ -13,22 +13,25 @@
 
 ## Requirements
 
-- Node.js
+- Node.js 24 and npm
 - Go 1.24.0 or later
 
 ## Getting Started
 
+Choose a unique Worker name in `cloudflare.config.ts` before deploying.
+
 - Create a new worker project using this template.
 
 ```console
-npm create cloudflare@latest -- --template github.com/syumai/workers-go/_templates/cloudflare/worker-go
+npx degit syumai/workers-go/_templates/cloudflare/worker-go my-app
 ```
 
 - Initialize a project.
 
 ```console
 cd my-app
-go mod init
+npm install
+go mod init example.com/my-app
 go mod tidy
 npm start # start running dev server
 curl http://localhost:8787/hello # outputs "Hello!"
@@ -41,7 +44,7 @@ curl http://localhost:8787/hello # outputs "Hello!"
 ```
 npm start      # run dev server
 # or
-go run .       # run dev server without Wrangler (Cloudflare-related features are not available)
+go run .       # run dev server without cf (Cloudflare-related features are not available)
 npm run build  # build Go Wasm binary
 npm run deploy # deploy worker
 ```

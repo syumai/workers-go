@@ -1,0 +1,10 @@
+packages:
+  - '*'
+
+catalog:
+  cf: 1.2.0
+  wrangler: ^4.176.0
+
+onlyBuiltDependencies:
+  - esbuild
+  - workerd

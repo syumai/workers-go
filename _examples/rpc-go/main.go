@@ -1,7 +1,7 @@
 // Command rpc-go is an example of hosting a Go type's methods as a
 // Cloudflare Workers RPC WorkerEntrypoint (exp/cloudflare/rpc), plus a
 // regular HTTP handler that calls into that same entrypoint over a Service
-// binding to itself (env.SELF, per wrangler.toml's [[services]] entrypoint
+// binding to itself (env.SELF, per cloudflare.config.ts's exportName
 // = "MyService").
 package main
 
@@ -49,7 +49,7 @@ func main() {
 	// exp/cloudflare/rpc how to run "MyService"'s RPC methods and its own
 	// fetch() trigger, matching cmd/workers-assets-gen's
 	// -entrypoints=MyService:add,greet flag (Makefile) and
-	// wrangler.toml's [[services]] entrypoint, both of which name the
+	// cloudflare.config.ts's exportName, both of which name the
 	// class the same way.
 	rpc.Register("MyService", map[string]rpc.Method{
 		"add":   addMethod,

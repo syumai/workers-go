@@ -1,4 +1,6 @@
 {
+  // Workers Builds runs `wrangler preview` on pull requests. Keep this
+  // configuration in sync with cloudflare.config.ts and wrangler.config.ts.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "workers-go-docs",
   "compatibility_date": "2026-09-23",
