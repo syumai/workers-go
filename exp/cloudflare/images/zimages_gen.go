@@ -539,9 +539,7 @@ func imageInfoResponseFromJS(v js.Value) (ImageInfoResponse, error) {
 
 func (o ImageInfoResponse) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Format != "" {
-		obj.Set("format", o.Format)
-	}
+	obj.Set("format", o.Format)
 	if o.FileSize != 0 {
 		obj.Set("fileSize", o.FileSize)
 	}
@@ -730,8 +728,6 @@ func textOptionsFontFromJS(v js.Value) (TextOptionsFont, error) {
 
 func (o TextOptionsFont) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.URL != "" {
-		obj.Set("url", o.URL)
-	}
+	obj.Set("url", o.URL)
 	return obj
 }

@@ -156,9 +156,7 @@ func widgetInfoFromJS(v js.Value) (WidgetInfo, error) {
 
 func (o WidgetInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Name != "" {
-		obj.Set("widget_name", o.Name)
-	}
+	obj.Set("widget_name", o.Name)
 	if o.CacheTTL != nil {
 		obj.Set("cacheTtl", *o.CacheTTL)
 	}
@@ -210,9 +208,7 @@ func geoBaseFromJS(v js.Value) (GeoBase, error) {
 
 func (o GeoBase) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Lat != 0 {
-		obj.Set("lat", o.Lat)
-	}
+	obj.Set("lat", o.Lat)
 	return obj
 }
 
@@ -235,12 +231,8 @@ func geoExtFromJS(v js.Value) (GeoExt, error) {
 
 func (o GeoExt) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Lat != "" {
-		obj.Set("lat", o.Lat)
-	}
-	if o.Lng != 0 {
-		obj.Set("lng", o.Lng)
-	}
+	obj.Set("lat", o.Lat)
+	obj.Set("lng", o.Lng)
 	return obj
 }
 
@@ -267,14 +259,8 @@ func geoCombinedFromJS(v js.Value) (GeoCombined, error) {
 
 func (o GeoCombined) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Lat != "" {
-		obj.Set("lat", o.Lat)
-	}
-	if o.Lng != 0 {
-		obj.Set("lng", o.Lng)
-	}
-	if o.Label != "" {
-		obj.Set("label", o.Label)
-	}
+	obj.Set("lat", o.Lat)
+	obj.Set("lng", o.Lng)
+	obj.Set("label", o.Label)
 	return obj
 }

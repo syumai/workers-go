@@ -38,15 +38,9 @@ func baseFromJS(v js.Value) (Base, error) {
 
 func (o Base) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.A != "" {
-		obj.Set("a", o.A)
-	}
-	if o.B != 0 {
-		obj.Set("b", o.B)
-	}
-	if o.C {
-		obj.Set("c", o.C)
-	}
+	obj.Set("a", o.A)
+	obj.Set("b", o.B)
+	obj.Set("c", o.C)
 	return obj
 }
 
@@ -78,11 +72,7 @@ func (o Derived) toJS() js.Value {
 	if o.A != "" {
 		obj.Set("a", o.A)
 	}
-	if o.C {
-		obj.Set("c", o.C)
-	}
-	if o.D != "" {
-		obj.Set("d", o.D)
-	}
+	obj.Set("c", o.C)
+	obj.Set("d", o.D)
 	return obj
 }

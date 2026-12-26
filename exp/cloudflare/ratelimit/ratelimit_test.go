@@ -46,3 +46,24 @@ func TestRateLimit_Limit_Rejects(t *testing.T) {
 		t.Fatalf("Limit() succeeded, want an error")
 	}
 }
+
+func TestRequiredZeroValues(t *testing.T) {
+	// The binding decides whether an empty key is valid. Never silently turn
+	// a supplied string into a missing required property.
+	if got := (RateLimitOptions{}).toJS().Get("key"); got.Type() != js.TypeString || got.String() != "" {
+		t.Fatalf("key = %v, want empty string", got)
+	}
+	denied := (RateLimitOutcome{Success: false}).toJS()
+	if got := denied.Get("success"); got.Type() != js.TypeBoolean || got.Bool() {
+		t.Fatalf("success = %v, want false", got)
+	}
+	limit := js.FuncOf(func(js.Value, []js.Value) any {
+		return js.Global().Get("Promise").Call("resolve", denied)
+	})
+	defer limit.Release()
+	rl := RateLimitFromJS(js.ValueOf(map[string]any{"limit": limit}))
+	got, err := rl.Limit(RateLimitOptions{Key: "user"})
+	if err != nil || got.Success {
+		t.Fatalf("denied request = %+v, %v", got, err)
+	}
+}

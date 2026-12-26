@@ -175,9 +175,7 @@ func boxFromJS(v js.Value) (Box, error) {
 
 func (o Box) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Label != "" {
-		obj.Set("label", o.Label)
-	}
+	obj.Set("label", o.Label)
 	return obj
 }
 
@@ -288,9 +286,7 @@ func resultFromJS(v js.Value) (Result, error) {
 
 func (o Result) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Ok {
-		obj.Set("ok", o.Ok)
-	}
+	obj.Set("ok", o.Ok)
 	if o.Value != "" {
 		obj.Set("value", o.Value)
 	}
@@ -331,12 +327,8 @@ func bundleFromJS(v js.Value) (Bundle, error) {
 
 func (o Bundle) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.Tag != "" {
-		obj.Set("tag", o.Tag)
-	}
-	if o.Ok {
-		obj.Set("ok", o.Ok)
-	}
+	obj.Set("tag", o.Tag)
+	obj.Set("ok", o.Ok)
 	if o.Value != "" {
 		obj.Set("value", o.Value)
 	}

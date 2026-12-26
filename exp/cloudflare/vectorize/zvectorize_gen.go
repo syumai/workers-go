@@ -273,9 +273,7 @@ func vectorizeVectorFromJS(v js.Value) (VectorizeVector, error) {
 
 func (o VectorizeVector) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
+	obj.Set("id", o.ID)
 	if len(o.Values) > 0 {
 		arr := js.Global().Get("Array").New(len(o.Values))
 		for i, e := range o.Values {
@@ -397,9 +395,7 @@ func (o VectorizeMatches) toJS() js.Value {
 		}
 		obj.Set("matches", arr)
 	}
-	if o.Count != 0 {
-		obj.Set("count", o.Count)
-	}
+	obj.Set("count", o.Count)
 	return obj
 }
 
@@ -460,9 +456,7 @@ func (o VectorizeMatch) toJS() js.Value {
 		}
 		obj.Set("values", arr)
 	}
-	if o.ID != "" {
-		obj.Set("id", o.ID)
-	}
+	obj.Set("id", o.ID)
 	if o.Namespace != "" {
 		obj.Set("namespace", o.Namespace)
 	}
@@ -473,9 +467,7 @@ func (o VectorizeMatch) toJS() js.Value {
 		}
 		obj.Set("metadata", m)
 	}
-	if o.Score != 0 {
-		obj.Set("score", o.Score)
-	}
+	obj.Set("score", o.Score)
 	return obj
 }
 
@@ -512,9 +504,7 @@ func (o VectorizeVectorMutation) toJS() js.Value {
 		}
 		obj.Set("ids", arr)
 	}
-	if o.Count != 0 {
-		obj.Set("count", o.Count)
-	}
+	obj.Set("count", o.Count)
 	return obj
 }
 
@@ -549,18 +539,10 @@ func vectorizeIndexInfoFromJS(v js.Value) (VectorizeIndexInfo, error) {
 
 func (o VectorizeIndexInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.VectorCount != 0 {
-		obj.Set("vectorCount", o.VectorCount)
-	}
-	if o.Dimensions != 0 {
-		obj.Set("dimensions", o.Dimensions)
-	}
-	if o.ProcessedUpToDatetime != 0 {
-		obj.Set("processedUpToDatetime", o.ProcessedUpToDatetime)
-	}
-	if o.ProcessedUpToMutation != 0 {
-		obj.Set("processedUpToMutation", o.ProcessedUpToMutation)
-	}
+	obj.Set("vectorCount", o.VectorCount)
+	obj.Set("dimensions", o.Dimensions)
+	obj.Set("processedUpToDatetime", o.ProcessedUpToDatetime)
+	obj.Set("processedUpToMutation", o.ProcessedUpToMutation)
 	return obj
 }
 
@@ -581,8 +563,6 @@ func vectorizeAsyncMutationFromJS(v js.Value) (VectorizeAsyncMutation, error) {
 
 func (o VectorizeAsyncMutation) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.MutationID != "" {
-		obj.Set("mutationId", o.MutationID)
-	}
+	obj.Set("mutationId", o.MutationID)
 	return obj
 }

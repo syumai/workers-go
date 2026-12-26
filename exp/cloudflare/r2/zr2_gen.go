@@ -493,9 +493,7 @@ func (o R2Objects) toJS() js.Value {
 		}
 		obj.Set("delimitedPrefixes", arr)
 	}
-	if o.Truncated {
-		obj.Set("truncated", o.Truncated)
-	}
+	obj.Set("truncated", o.Truncated)
 	if o.Cursor != "" {
 		obj.Set("cursor", o.Cursor)
 	}
@@ -1223,9 +1221,7 @@ func (o R2UploadedPart) toJS() js.Value {
 	if o.PartNumber != 0 {
 		obj.Set("partNumber", o.PartNumber)
 	}
-	if o.Etag != "" {
-		obj.Set("etag", o.Etag)
-	}
+	obj.Set("etag", o.Etag)
 	return obj
 }
 

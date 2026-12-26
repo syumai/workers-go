@@ -917,15 +917,9 @@ func alarmInvocationInfoFromJS(v js.Value) (AlarmInvocationInfo, error) {
 
 func (o AlarmInvocationInfo) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.IsRetry {
-		obj.Set("isRetry", o.IsRetry)
-	}
-	if o.RetryCount != 0 {
-		obj.Set("retryCount", o.RetryCount)
-	}
-	if o.ScheduledTime != 0 {
-		obj.Set("scheduledTime", o.ScheduledTime)
-	}
+	obj.Set("isRetry", o.IsRetry)
+	obj.Set("retryCount", o.RetryCount)
+	obj.Set("scheduledTime", o.ScheduledTime)
 	return obj
 }
 

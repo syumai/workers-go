@@ -453,9 +453,7 @@ func kVNamespaceListResultFromJS(v js.Value) (KVNamespaceListResult, error) {
 
 func (o KVNamespaceListResult) toJS() js.Value {
 	obj := jsrt.NewObject()
-	if o.ListComplete {
-		obj.Set("list_complete", o.ListComplete)
-	}
+	obj.Set("list_complete", o.ListComplete)
 	if len(o.Keys) > 0 {
 		arr := js.Global().Get("Array").New(len(o.Keys))
 		for i, e := range o.Keys {
